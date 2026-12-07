@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.0.38
+- Configured `X-Curse-Project-ID: 1858139` in `GuildAndFriendsStatusFrame.toc` to enable automated CurseForge uploads on tagged releases.
+
 ## v1.0.37
 - Added CurseForge project link (`https://www.curseforge.com/wow/addons/gaf-guild-and-friends-status-frame`) to `README.md`, all 9 translated `docs/README.*.md` files, and `CURSEFORGE_DESCRIPTION.md`.
 
