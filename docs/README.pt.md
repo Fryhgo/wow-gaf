@@ -21,3 +21,13 @@ Uma barra de status **Guilda e Amigos** leve, independente e compatível com o M
 
 ## Plugins Complementares
 - `GuildAndFriendsStatusFrame_EllesmereUI` · `GuildAndFriendsStatusFrame_DaylightUI` · `GuildAndFriendsStatusFrame_PrettyTooltip`
+
+## Capturas de tela
+
+| Padrão Blizzard | Estilo Escuro | Botão Escuro |
+| :---: | :---: | :---: |
+| ![Blizzard](screenshots/blizzard-frame.png) | ![Estilo Escuro](screenshots/dark-style.png) | ![Botão Escuro](screenshots/dark-button.png) |
+
+| Contadores e Tooltip | Modo de Edição | Painel de Opções (`/gaf`) |
+| :---: | :---: | :---: |
+| ![Contadores](screenshots/unread-since-last-sent.png) | ![Modo de Edição](screenshots/edit-mode.png) | ![Opções](screenshots/option-panel-1.png) |

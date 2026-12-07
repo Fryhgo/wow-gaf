@@ -3,7 +3,7 @@
 ## Notes: Guild And Friends status frame by Fryhgo — Standalone, Edit Mode-movable Guild & Friends status bar with Blizzard Default, Dark Style, Dark Button, and custom LibSharedMedia font support.
 ## Author: Fryhgo
 ## X-Credits: DaForgeLayer (DFL UI)
-## Version: 1.0.34
+## Version: 1.0.35
 ## X-License: MIT
 ## X-Category: Interface Enhancements, HUDs, Guild, Social
 ## SavedVariables: GAFStatusDB

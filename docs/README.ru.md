@@ -21,3 +21,13 @@
 
 ## Совместимые плагины
 - `GuildAndFriendsStatusFrame_EllesmereUI` · `GuildAndFriendsStatusFrame_DaylightUI` · `GuildAndFriendsStatusFrame_PrettyTooltip`
+
+## Скриншоты
+
+| Стандарт Blizzard | Тёмный стиль | Тёмная кнопка |
+| :---: | :---: | :---: |
+| ![Blizzard](screenshots/blizzard-frame.png) | ![Тёмный стиль](screenshots/dark-style.png) | ![Тёмная кнопка](screenshots/dark-button.png) |
+
+| Счётчики и подсказка | Режим редактирования | Окно настроек (`/gaf`) |
+| :---: | :---: | :---: |
+| ![Счётчики](screenshots/unread-since-last-sent.png) | ![Режим редактирования](screenshots/edit-mode.png) | ![Настройки](screenshots/option-panel-1.png) |

@@ -21,3 +21,13 @@ Une barre d'état **Guilde & Amis** légère, autonome et déplaçable en Mode �
 
 ## Plugins compagnons
 - `GuildAndFriendsStatusFrame_EllesmereUI` · `GuildAndFriendsStatusFrame_DaylightUI` · `GuildAndFriendsStatusFrame_PrettyTooltip`
+
+## Captures d'écran
+
+| Blizzard par défaut | Style sombre | Bouton sombre |
+| :---: | :---: | :---: |
+| ![Blizzard](screenshots/blizzard-frame.png) | ![Style sombre](screenshots/dark-style.png) | ![Bouton sombre](screenshots/dark-button.png) |
+
+| Compteurs & Infobulle | Mode Édition | Panneau d'options (`/gaf`) |
+| :---: | :---: | :---: |
+| ![Compteurs](screenshots/unread-since-last-sent.png) | ![Mode Édition](screenshots/edit-mode.png) | ![Options](screenshots/option-panel-1.png) |

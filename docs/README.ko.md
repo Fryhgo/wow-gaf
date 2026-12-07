@@ -21,3 +21,13 @@
 
 ## 연동 플러그인
 - `GuildAndFriendsStatusFrame_EllesmereUI` · `GuildAndFriendsStatusFrame_DaylightUI` · `GuildAndFriendsStatusFrame_PrettyTooltip`
+
+## 스크린샷
+
+| Blizzard 기본값 | 다크 스타일 | 다크 버튼 |
+| :---: | :---: | :---: |
+| ![Blizzard](screenshots/blizzard-frame.png) | ![다크 스타일](screenshots/dark-style.png) | ![다크 버튼](screenshots/dark-button.png) |
+
+| 카운터 및 툴팁 | 편집 모드 | 옵션 패널 (`/gaf`) |
+| :---: | :---: | :---: |
+| ![카운터](screenshots/unread-since-last-sent.png) | ![편집 모드](screenshots/edit-mode.png) | ![옵션](screenshots/option-panel-1.png) |

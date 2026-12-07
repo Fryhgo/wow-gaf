@@ -21,3 +21,13 @@ Una barra di stato **Gilda e Amici** leggera, indipendente e spostabile in Modal
 
 ## Plugin Complementari
 - `GuildAndFriendsStatusFrame_EllesmereUI` · `GuildAndFriendsStatusFrame_DaylightUI` · `GuildAndFriendsStatusFrame_PrettyTooltip`
+
+## Screenshot
+
+| Predefinito Blizzard | Stile Scuro | Pulsante Scuro |
+| :---: | :---: | :---: |
+| ![Blizzard](screenshots/blizzard-frame.png) | ![Stile Scuro](screenshots/dark-style.png) | ![Pulsante Scuro](screenshots/dark-button.png) |
+
+| Contatori e Tooltip | Modalità Modifica | Pannello Opzioni (`/gaf`) |
+| :---: | :---: | :---: |
+| ![Contatori](screenshots/unread-since-last-sent.png) | ![Modalità Modifica](screenshots/edit-mode.png) | ![Opzioni](screenshots/option-panel-1.png) |

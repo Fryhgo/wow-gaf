@@ -78,6 +78,26 @@ Whether you're raiding, running dungeons, or leveling an alt, keeping track of y
 
 ---
 
+## 📸 Screenshots
+
+| Blizzard Default | Dark Style | Dark Button |
+| :---: | :---: | :---: |
+| ![Blizzard Default](https://raw.githubusercontent.com/Fryhgo/wow-gaf/main/docs/screenshots/blizzard-frame.png) | ![Dark Style](https://raw.githubusercontent.com/Fryhgo/wow-gaf/main/docs/screenshots/dark-style.png) | ![Dark Button](https://raw.githubusercontent.com/Fryhgo/wow-gaf/main/docs/screenshots/dark-button.png) |
+
+| Custom Font | Inner & Outer Glow | Counters & Tooltip |
+| :---: | :---: | :---: |
+| ![Custom Font](https://raw.githubusercontent.com/Fryhgo/wow-gaf/main/docs/screenshots/Custom-Font.png) | ![Custom Glows](https://raw.githubusercontent.com/Fryhgo/wow-gaf/main/docs/screenshots/custom-inner-outer-glows-colors1.png) | ![Counters & Tooltip](https://raw.githubusercontent.com/Fryhgo/wow-gaf/main/docs/screenshots/unread-since-last-sent.png) |
+
+| EllesmereUI Plugin | DaylightUI Plugin | PrettyTooltip Plugin |
+| :---: | :---: | :---: |
+| ![EllesmereUI](https://raw.githubusercontent.com/Fryhgo/wow-gaf/main/docs/screenshots/ellesmereui-default-plugin-handler.png) | ![DaylightUI](https://raw.githubusercontent.com/Fryhgo/wow-gaf/main/docs/screenshots/daylightui-default-plugin-handler.png) | ![PrettyTooltip](https://raw.githubusercontent.com/Fryhgo/wow-gaf/main/docs/screenshots/PrettyTooltip-style.png) |
+
+| Compact Edit Mode | Full Options Panel (`/gaf`) |
+| :---: | :---: |
+| ![Edit Mode](https://raw.githubusercontent.com/Fryhgo/wow-gaf/main/docs/screenshots/edit-mode.png) | ![Options Panel](https://raw.githubusercontent.com/Fryhgo/wow-gaf/main/docs/screenshots/option-panel-1.png) |
+
+---
+
 ## 🛠️ Technical Details (For Power Users & UI Builders)
 
 * **Author**: **Fryhgo**

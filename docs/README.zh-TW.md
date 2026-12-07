@@ -21,3 +21,13 @@
 
 ## 配套外掛
 - `GuildAndFriendsStatusFrame_EllesmereUI` · `GuildAndFriendsStatusFrame_DaylightUI` · `GuildAndFriendsStatusFrame_PrettyTooltip`
+
+## 介面截圖
+
+| 暴雪預設 | 暗黑風格 | 暗黑按鈕 |
+| :---: | :---: | :---: |
+| ![暴雪預設](screenshots/blizzard-frame.png) | ![暗黑風格](screenshots/dark-style.png) | ![暗黑按鈕](screenshots/dark-button.png) |
+
+| 計數與滑鼠提示 | 編輯模式 | 設定面板 (`/gaf`) |
+| :---: | :---: | :---: |
+| ![計數](screenshots/unread-since-last-sent.png) | ![編輯模式](screenshots/edit-mode.png) | ![設定](screenshots/option-panel-1.png) |

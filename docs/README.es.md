@@ -21,3 +21,13 @@ Barra de estado **Hermandad y Amigos** ligera, independiente y compatible con el
 
 ## Plugins complementarios
 - `GuildAndFriendsStatusFrame_EllesmereUI` · `GuildAndFriendsStatusFrame_DaylightUI` · `GuildAndFriendsStatusFrame_PrettyTooltip`
+
+## Capturas de pantalla
+
+| Blizzard predeterminado | Estilo oscuro | Botón oscuro |
+| :---: | :---: | :---: |
+| ![Blizzard](screenshots/blizzard-frame.png) | ![Estilo oscuro](screenshots/dark-style.png) | ![Botón oscuro](screenshots/dark-button.png) |
+
+| Contadores y Tooltip | Modo de edición | Panel de opciones (`/gaf`) |
+| :---: | :---: | :---: |
+| ![Contadores](screenshots/unread-since-last-sent.png) | ![Modo de edición](screenshots/edit-mode.png) | ![Opciones](screenshots/option-panel-1.png) |

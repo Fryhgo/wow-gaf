@@ -43,6 +43,24 @@ A lightweight, standalone, Edit Mode-movable **Guild & Friends** status bar with
 - **Alt + Left-Click (Guild)** — Send localized *"Hello!"* to Guild chat
 - **Alt + Right-Click (Guild)** — Send localized *"Bon jeu ++"* / *"Have a good game ++"* to Guild chat
 
+## Screenshots
+
+| Blizzard Default | Dark Style | Dark Button |
+| :---: | :---: | :---: |
+| ![Blizzard Default](docs/screenshots/blizzard-frame.png) | ![Dark Style](docs/screenshots/dark-style.png) | ![Dark Button](docs/screenshots/dark-button.png) |
+
+| Custom Font & Colors | Inner & Outer Glow | Unread & Since-Sent Badges |
+| :---: | :---: | :---: |
+| ![Custom Font](docs/screenshots/Custom-Font.png) | ![Custom Glows](docs/screenshots/custom-inner-outer-glows-colors1.png) | ![Counters & Tooltip](docs/screenshots/unread-since-last-sent.png) |
+
+| EllesmereUI Plugin | DaylightUI Plugin | PrettyTooltip Plugin |
+| :---: | :---: | :---: |
+| ![EllesmereUI](docs/screenshots/ellesmereui-default-plugin-handler.png) | ![DaylightUI](docs/screenshots/daylightui-default-plugin-handler.png) | ![PrettyTooltip](docs/screenshots/PrettyTooltip-style.png) |
+
+| Compact Edit Mode (`Ctrl + Right-Click`) | Options Panel (`/gaf`) |
+| :---: | :---: |
+| ![Edit Mode](docs/screenshots/edit-mode.png) | ![Options Panel](docs/screenshots/option-panel-1.png) |
+
 ## Companion Plugins (Included in `Plugins/`)
 All 3 companion plugins are bundled in the release package (`Plugins/` &rarr; extracted to `Interface\AddOns\GuildAndFriendsStatusFrame_*`) and only activate when the matching UI or tooltip addon is loaded:
 - **[`GuildAndFriendsStatusFrame_EllesmereUI`](Plugins/GuildAndFriendsStatusFrame_EllesmereUI/Plugin.lua)** — Live `EllesmereUI.RegisterSkin` integration (panel color, accent border, UI font, and message glow sync).

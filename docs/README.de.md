@@ -21,3 +21,13 @@ Eine schlanke, eigenständige **Gilde & Freunde**-Statusleiste mit Bearbeitungsm
 
 ## Begleit-Plugins
 - `GuildAndFriendsStatusFrame_EllesmereUI` · `GuildAndFriendsStatusFrame_DaylightUI` · `GuildAndFriendsStatusFrame_PrettyTooltip`
+
+## Screenshots
+
+| Blizzard-Standard | Dunkler Stil | Dunkler Button |
+| :---: | :---: | :---: |
+| ![Blizzard](screenshots/blizzard-frame.png) | ![Dunkler Stil](screenshots/dark-style.png) | ![Dunkler Button](screenshots/dark-button.png) |
+
+| Zähler & Tooltip | Bearbeitungsmodus | Einstellungsmenü (`/gaf`) |
+| :---: | :---: | :---: |
+| ![Zähler](screenshots/unread-since-last-sent.png) | ![Bearbeitungsmodus](screenshots/edit-mode.png) | ![Optionen](screenshots/option-panel-1.png) |
