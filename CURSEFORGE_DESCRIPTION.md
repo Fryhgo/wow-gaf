@@ -115,4 +115,5 @@ Three **native companion plugins** are **bundled directly in the GAF download** 
 * **Embedded Libraries & Plugin API**:
   * Bundles `LibStub`, `CallbackHandler-1.0`, `LibEditMode` (with `Ctrl + Right-Click` auto-selection, panel exclusivity, and main Save sync), `LibSharedMedia-3.0`, `LibDataBroker-1.1`, and `LibDBIcon-1.0`.
   * Exposes `_G.GAFStatusAPI` (`RegisterStyle`, `RegisterTooltipSkinner`, `GetFrame`, `GetStyle`, `RefreshStyle`, `SetStyle`, `AutoSelectStyle`) for external theme & tooltip plugins.
+* **Source & Releases**: [GitHub (`Fryhgo/wow-gaf`)](https://github.com/Fryhgo/wow-gaf) · [CurseForge (`gaf-guild-and-friends-status-frame`)](https://www.curseforge.com/wow/addons/gaf-guild-and-friends-status-frame)
 * **Credits**: Original concept & zero-taint micro-menu pattern inspired by **DaForgeLayer** ([DFL UI](https://www.curseforge.com/wow/addons/dfl-hunter)).

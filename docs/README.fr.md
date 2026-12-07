@@ -1,6 +1,6 @@
 # GAF — Guild And Friends status frame
 
-> **Auteur** : Fryhgo · **Interface** : `16001` (WoW Forever) / `120100`, `120105` (Retail)  
+> **Auteur** : Fryhgo · **Interface** : `16001` (WoW Forever) / `120100`, `120105` (Retail) · **CurseForge** : [GAF — Guild And Friends status frame](https://www.curseforge.com/wow/addons/gaf-guild-and-friends-status-frame)  
 > [English](../README.md) | **Français** | [Español](README.es.md) | [Deutsch](README.de.md) | [Português](README.pt.md) | [Italiano](README.it.md) | [Русский](README.ru.md) | [한국어](README.ko.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md)
 
 Une barre d'état **Guilde & Amis** légère, autonome et déplaçable en Mode Édition avec thèmes **Blizzard par défaut**, **Style sombre** et **Bouton sombre**, polices `LibSharedMedia-3.0` et clics sans taint.

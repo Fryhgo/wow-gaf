@@ -2,6 +2,7 @@
 
 > **Author**: Fryhgo  
 > **Interface**: `16001` (WoW Forever) / `120100`, `120105` (Retail)  
+> **CurseForge**: [GAF — Guild And Friends status frame](https://www.curseforge.com/wow/addons/gaf-guild-and-friends-status-frame)  
 > **Languages**: **English** | [Français](docs/README.fr.md) | [Español](docs/README.es.md) | [Deutsch](docs/README.de.md) | [Português](docs/README.pt.md) | [Italiano](docs/README.it.md) | [Русский](docs/README.ru.md) | [한국어](docs/README.ko.md) | [简体中文](docs/README.zh-CN.md) | [繁體中文](docs/README.zh-TW.md)
 
 A lightweight, standalone, Edit Mode-movable **Guild & Friends** status bar with **Blizzard Default**, **Dark Style**, and **Dark Button** themes, full `LibSharedMedia-3.0` font customization, and zero-taint click handling.

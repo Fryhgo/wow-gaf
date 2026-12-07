@@ -1,6 +1,6 @@
 # GAF — Guild And Friends status frame
 
-> **Autor**: Fryhgo · **Interface**: `16001` (WoW Forever) / `120100`, `120105` (Retail)  
+> **Autor**: Fryhgo · **Interface**: `16001` (WoW Forever) / `120100`, `120105` (Retail) · **CurseForge**: [GAF — Guild And Friends status frame](https://www.curseforge.com/wow/addons/gaf-guild-and-friends-status-frame)  
 > [English](../README.md) | [Français](README.fr.md) | [Español](README.es.md) | **Deutsch** | [Português](README.pt.md) | [Italiano](README.it.md) | [Русский](README.ru.md) | [한국어](README.ko.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md)
 
 Eine schlanke, eigenständige **Gilde & Freunde**-Statusleiste mit Bearbeitungsmodus, **Blizzard-Standard**, **Dunkler Stil** und **Dunkler Button**, `LibSharedMedia-3.0`-Schriftarten und Taint-freien Klicks.

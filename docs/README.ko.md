@@ -1,6 +1,6 @@
 # GAF — Guild And Friends status frame
 
-> **제작자**: Fryhgo · **인터페이스**: `16001` (WoW Forever) / `120100`, `120105` (Retail)  
+> **제작자**: Fryhgo · **인터페이스**: `16001` (WoW Forever) / `120100`, `120105` (Retail) · **CurseForge**: [GAF — Guild And Friends status frame](https://www.curseforge.com/wow/addons/gaf-guild-and-friends-status-frame)  
 > [English](../README.md) | [Français](README.fr.md) | [Español](README.es.md) | [Deutsch](README.de.md) | [Português](README.pt.md) | [Italiano](README.it.md) | [Русский](README.ru.md) | **한국어** | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md)
 
 편집 모드를 지원하는 가볍고 독립적인 **길드 & 친구** 상태 바입니다. **Blizzard 기본값**, **다크 스타일**, **다크 버튼** 테마와 `LibSharedMedia-3.0` 글꼴, 안전한 클릭 처리를 제공합니다.

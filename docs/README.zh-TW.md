@@ -1,6 +1,6 @@
 # GAF — Guild And Friends status frame
 
-> **作者**: Fryhgo · **介面版本**: `16001` (WoW Forever) / `120100`, `120105` (Retail)  
+> **作者**: Fryhgo · **介面版本**: `16001` (WoW Forever) / `120100`, `120105` (Retail) · **CurseForge**: [GAF — Guild And Friends status frame](https://www.curseforge.com/wow/addons/gaf-guild-and-friends-status-frame)  
 > [English](../README.md) | [Français](README.fr.md) | [Español](README.es.md) | [Deutsch](README.de.md) | [Português](README.pt.md) | [Italiano](README.it.md) | [Русский](README.ru.md) | [한국어](README.ko.md) | [简体中文](README.zh-CN.md) | **繁體中文**
 
 輕量、獨立且支援編輯模式的 **公會與好友** 狀態列，內建 **暴雪預設**、**暗黑風格** 與 **暗黑按鈕** 樣式，支援 `LibSharedMedia-3.0` 字體與零污染安全點擊。

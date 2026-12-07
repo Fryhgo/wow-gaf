@@ -1,6 +1,6 @@
 # GAF — Guild And Friends status frame
 
-> **Автор**: Fryhgo · **Интерфейс**: `16001` (WoW Forever) / `120100`, `120105` (Retail)  
+> **Автор**: Fryhgo · **Интерфейс**: `16001` (WoW Forever) / `120100`, `120105` (Retail) · **CurseForge**: [GAF — Guild And Friends status frame](https://www.curseforge.com/wow/addons/gaf-guild-and-friends-status-frame)  
 > [English](../README.md) | [Français](README.fr.md) | [Español](README.es.md) | [Deutsch](README.de.md) | [Português](README.pt.md) | [Italiano](README.it.md) | **Русский** | [한국어](README.ko.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md)
 
 Лёгкая, автономная панель **Гильдия и Друзья** с поддержкой Режима редактирования, темами **Стандарт Blizzard**, **Тёмный стиль** и **Тёмная кнопка**, шрифтами `LibSharedMedia-3.0` и безопасными кликами без taint.

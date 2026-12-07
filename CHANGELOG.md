@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.0.37
+- Added CurseForge project link (`https://www.curseforge.com/wow/addons/gaf-guild-and-friends-status-frame`) to `README.md`, all 9 translated `docs/README.*.md` files, and `CURSEFORGE_DESCRIPTION.md`.
+
 ## v1.0.36
 - Updated `CURSEFORGE_DESCRIPTION.md` to highlight the bundled native companion plugins (**EllesmereUI**, **DaylightUI**, and **PrettyTooltip**).
 
@@ -8,9 +11,6 @@
 
 ## v1.0.34
 - Updated `README.md` to document the 3 bundled companion plugins under `Plugins/` (`EllesmereUI`, `DaylightUI`, `PrettyTooltip`).
-
-## v1.0.33
-- Added `GIT_DEFAULT_HASH: sha256` to `.github/workflows/ci.yml` and `.github/workflows/release.yml` so `actions/checkout@v4` initializes SHA-256 repositories cleanly on GitHub Actions runners.
 
 ## v1.0.33
 - Added `GIT_DEFAULT_HASH: sha256` to `.github/workflows/ci.yml` and `.github/workflows/release.yml` so `actions/checkout@v4` initializes SHA-256 repositories cleanly on GitHub Actions runners.

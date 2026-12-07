@@ -9,8 +9,8 @@ Because `docs` is listed under `ignore:` in `.pkgmeta`, files in this folder sta
 - `dark-button.png` — **Dark Button** bevelled style
 - `Custom-Font.png` — Custom `LibSharedMedia-3.0` typography
 - `custom-inner-outer-glows-colors1.png` & `custom-inner-outer-glows-colors2.png` — Custom **Inner Glow**, **Outer Glow**, and badge/frame colors
-- `unread-since-last-sent.png` — **Both (Red + Orange)** counters, bottom glow, and Guild tooltip
-- `unread-since-last-sent-prettytooltip.png` — **Both (Red + Orange)** counters with **PrettyTooltip** plugin
+- `unread-since-last-sent.png` — **Orange** counters, bottom glow, and Guild tooltip
+- `unread-since-last-sent-prettytooltip.png` — **Orange** counters with **PrettyTooltip** plugin
 - `PrettyTooltip-style.png` — **PrettyTooltip** bar & tooltip integration
 - `ellesmereui-default-plugin-handler.png` — **EllesmereUI** companion plugin
 - `daylightui-default-plugin-handler.png` — **DaylightUI** companion plugin
