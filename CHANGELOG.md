@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.0.36
+- Updated `CURSEFORGE_DESCRIPTION.md` to highlight the bundled native companion plugins (**EllesmereUI**, **DaylightUI**, and **PrettyTooltip**).
+
 ## v1.0.35
 - Added 14 UI screenshots under `docs/screenshots/` and embedded screenshot galleries in `README.md`, all 9 translated `docs/README.*.md` files, `docs/screenshots/README.md`, and `CURSEFORGE_DESCRIPTION.md`.
 

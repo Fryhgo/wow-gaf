@@ -15,7 +15,7 @@ Whether you're raiding, running dungeons, or leveling an alt, keeping track of y
 * **Spot Returning Friends & Guildmates**: If someone who hasn't spoken in 30 min to 48+ hours finally says something, GAF highlights it with a special cyan alert (`*`) so you don't miss them.
 * **No Spam Inflation**: If one person sends 10 lines in a row within 1 minute (configurable `1`–`60` min), GAF's **Seen Filter** counts them once instead of blowing up your badge.
 * **Greet Your Guild in One Click**: Hold `Alt` and click the Guild side to instantly say *"Hello!"* or *"Have a good game ++"* in your language—or write your own custom phrases (can be toggled on/off in Options).
-* **Matches Your UI Effortlessly**: Starts with Blizzard's classic style out of the box (plus **Dark Style** and **Dark Button**), square or subtle rounded corners (`<= 3 px`), custom colors, your favorite fonts, and **smart fade transparency** (hide or dim the bar until you hover or an alert arrives).
+* **Matches Your UI Effortlessly**: Starts with Blizzard's classic style out of the box (plus **Dark Style** and **Dark Button**), square or subtle rounded corners (`<= 3 px`), custom colors, your favorite fonts, **smart fade transparency** (hide or dim the bar until you hover or an alert arrives), and **included native companion plugins** for **EllesmereUI**, **DaylightUI**, and **PrettyTooltip**.
 * **Safe & Lag-Free**: Never blocks your Guild or Friends buttons in combat, and never slows down your game with background scanning.
 
 ---
@@ -70,10 +70,11 @@ Whether you're raiding, running dungeons, or leveling an alt, keeping track of y
 * `/gaf save` / `/gaf recall` — Save or recall your settings snapshot
 * `/gaf reset` — Reset to default settings
 
-### 6. Companion UI Plugins & DFL UI Note
-* **GAF — EllesmereUI**: Automatically syncs with your `/eui` theme, panel colors, accent border, and font (when selected or on default style).
-* **GAF — DaylightUI**: Automatically syncs with your active Daylight UI Palette, opacity, and accent color.
-* **GAF — PrettyTooltip**: Automatically skins GAF's tooltip with PrettyTooltip's dark warm-parchment style (`backdropAlpha`, `tooltipScale`, and header band) without touching Blizzard's global tooltip, plus adds an optional **PrettyTooltip** bar style.
+### 6. Included Native Companion Plugins & DFL UI Note
+Three **native companion plugins** are **bundled directly in the GAF download** (no separate download required—just enable the ones you want in your AddOns menu):
+* **GAF — EllesmereUI** *(Native Plugin)*: Automatically syncs with your `/eui` theme, panel colors, accent border, and font (when selected or on default style).
+* **GAF — DaylightUI** *(Native Plugin)*: Automatically syncs with your active Daylight UI Palette, opacity, and accent color.
+* **GAF — PrettyTooltip** *(Native Plugin)*: Automatically skins GAF's tooltip with PrettyTooltip's dark warm-parchment style (`backdropAlpha`, `tooltipScale`, and header band) without touching Blizzard's global tooltip, plus adds an optional **PrettyTooltip** bar style.
 * **Using DFL UI?** Open `/dfl` &rarr; **Top bar** &rarr; uncheck **"Guild and friends under the map"** so you don't see two bars.
 
 ---
