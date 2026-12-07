@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.0.33
+- Added `GIT_DEFAULT_HASH: sha256` to `.github/workflows/ci.yml` and `.github/workflows/release.yml` so `actions/checkout@v4` initializes SHA-256 repositories cleanly on GitHub Actions runners.
+
 ## v1.0.32
 - Bundled all 3 companion plugins (`GuildAndFriendsStatusFrame_EllesmereUI`, `GuildAndFriendsStatusFrame_DaylightUI`, `GuildAndFriendsStatusFrame_PrettyTooltip`) under `Plugins/` with `.pkgmeta` `move-folders:` so a single `wow-gaf` release installs everything cleanly into `Interface\AddOns\`.
 - Updated `.github/workflows/ci.yml` to lint all companion plugins alongside core files.
