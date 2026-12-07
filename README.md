@@ -43,10 +43,11 @@ A lightweight, standalone, Edit Mode-movable **Guild & Friends** status bar with
 - **Alt + Left-Click (Guild)** — Send localized *"Hello!"* to Guild chat
 - **Alt + Right-Click (Guild)** — Send localized *"Bon jeu ++"* / *"Have a good game ++"* to Guild chat
 
-## Companion Plugins (Separate Packages)
-- **`GuildAndFriendsStatusFrame_EllesmereUI`** — Live `EllesmereUI.RegisterSkin` integration (panel color, accent border, UI font).
-- **`GuildAndFriendsStatusFrame_DaylightUI`** — Live `DaylightUI.API` integration (`API.Skin`, `API.Accent`, Palette sync).
-- **`GuildAndFriendsStatusFrame_PrettyTooltip`** — PrettyTooltip integration (`PrettyTooltipDB` alpha/scale, dark warm-parchment tooltip & bar style).
+## Companion Plugins (Included in `Plugins/`)
+All 3 companion plugins are bundled in the release package (`Plugins/` &rarr; extracted to `Interface\AddOns\GuildAndFriendsStatusFrame_*`) and only activate when the matching UI or tooltip addon is loaded:
+- **[`GuildAndFriendsStatusFrame_EllesmereUI`](Plugins/GuildAndFriendsStatusFrame_EllesmereUI/Plugin.lua)** — Live `EllesmereUI.RegisterSkin` integration (panel color, accent border, UI font, and message glow sync).
+- **[`GuildAndFriendsStatusFrame_DaylightUI`](Plugins/GuildAndFriendsStatusFrame_DaylightUI/Plugin.lua)** — Live `DaylightUI.API` integration (`API.Skin`, `API.Accent`, Palette & message glow sync).
+- **[`GuildAndFriendsStatusFrame_PrettyTooltip`](Plugins/GuildAndFriendsStatusFrame_PrettyTooltip/Plugin.lua)** — PrettyTooltip integration (`PrettyTooltipDB` alpha/scale, dark warm-parchment tooltip & bar style).
 
 ## Using Alongside DFLUI
 If you use `DFLUI`, open `/dfl` &rarr; **Top bar** &rarr; uncheck **"Guild and friends under the map"** to avoid duplicate bars.

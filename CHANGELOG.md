@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.0.34
+- Updated `README.md` to document the 3 bundled companion plugins under `Plugins/` (`EllesmereUI`, `DaylightUI`, `PrettyTooltip`).
+
 ## v1.0.33
 - Added `GIT_DEFAULT_HASH: sha256` to `.github/workflows/ci.yml` and `.github/workflows/release.yml` so `actions/checkout@v4` initializes SHA-256 repositories cleanly on GitHub Actions runners.
 
