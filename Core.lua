@@ -700,7 +700,9 @@ function NS.ApplyFont()
     NS.ApplySkin()
   end
 
-  if db.autoSize ~= false then
+  if NS.UpdateText then
+    NS.UpdateText(true)
+  elseif db.autoSize ~= false then
     NS.ApplyLayout()
   end
 end

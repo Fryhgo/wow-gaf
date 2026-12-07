@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.0.39
+- Fixed immediate font preview in `/gaf` Options by calling `NS.UpdateText(true)` from `NS.ApplyFont()` in `Core.lua` so changing font, size, outline, or shadow redraws and resizes immediately.
+
 ## v1.0.38
 - Configured `X-Curse-Project-ID: 1858139` in `GuildAndFriendsStatusFrame.toc` to enable automated CurseForge uploads on tagged releases.
 
