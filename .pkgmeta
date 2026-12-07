@@ -24,6 +24,11 @@ manual-changelog:
   filename: CHANGELOG.md
   markup-type: markdown
 
+move-folders:
+  GuildAndFriendsStatusFrame/Plugins/GuildAndFriendsStatusFrame_EllesmereUI: GuildAndFriendsStatusFrame_EllesmereUI
+  GuildAndFriendsStatusFrame/Plugins/GuildAndFriendsStatusFrame_DaylightUI: GuildAndFriendsStatusFrame_DaylightUI
+  GuildAndFriendsStatusFrame/Plugins/GuildAndFriendsStatusFrame_PrettyTooltip: GuildAndFriendsStatusFrame_PrettyTooltip
+
 ignore:
   - README.md
   - CURSEFORGE_DESCRIPTION.md

@@ -1,0 +1,20 @@
+# Vendored libraries (pulled automatically by .pkgmeta externals on release)
+Libs/
+
+# Packager & build outputs
+.release/
+*.zip
+*.tar.gz
+
+# Backups & temp files
+*.bak
+*.orig
+*.tmp
+Media/icon_raw.png
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

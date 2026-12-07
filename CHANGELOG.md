@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.0.32
+- Bundled all 3 companion plugins (`GuildAndFriendsStatusFrame_EllesmereUI`, `GuildAndFriendsStatusFrame_DaylightUI`, `GuildAndFriendsStatusFrame_PrettyTooltip`) under `Plugins/` with `.pkgmeta` `move-folders:` so a single `wow-gaf` release installs everything cleanly into `Interface\AddOns\`.
+- Updated `.github/workflows/ci.yml` to lint all companion plugins alongside core files.
+
 ## v1.0.31
 - Added optional **Roster Class Colors** (`guildTooltipClassColor = true`) and **Roster Player Level** (`guildTooltipLevel = true`) checkboxes in `Config.lua`, `OptionsPanel.lua`, `Tooltip.lua`, and all 10 languages in `Locales.lua` (auto-disabled when **Tooltip Online Roster** is set to `None`), using `C_ClassColor.GetClassColor` with `RAID_CLASS_COLORS` fallback.
 

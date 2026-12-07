@@ -1,0 +1,12 @@
+## Interface: 120100, 120105, 16001
+## Title: GAF — DaylightUI
+## Notes: Companion plugin integrating GAF (Guild And Friends status frame) by Fryhgo with DaylightUI's soft minimal palette and hover transitions.
+## Author: Fryhgo
+## Version: 1.0.4
+## X-License: MIT
+## X-Category: Interface Enhancements, HUDs, Guild, Social
+## Dependencies: GuildAndFriendsStatusFrame
+## OptionalDeps: DaylightUI
+## IconTexture: Interface\AddOns\GuildAndFriendsStatusFrame\Media\icon
+
+Plugin.lua

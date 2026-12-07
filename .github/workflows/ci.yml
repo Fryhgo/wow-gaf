@@ -19,4 +19,4 @@ jobs:
       - name: Run luacheck
         uses: lunarmodules/luacheck@v1
         with:
-          args: Locales.lua Config.lua OptionsPanel.lua Tooltip.lua Core.lua --config .luacheckrc
+          args: Locales.lua Config.lua OptionsPanel.lua Tooltip.lua Core.lua Plugins/GuildAndFriendsStatusFrame_EllesmereUI/Plugin.lua Plugins/GuildAndFriendsStatusFrame_DaylightUI/Plugin.lua Plugins/GuildAndFriendsStatusFrame_PrettyTooltip/Plugin.lua --config .luacheckrc --globals EllesmereUI DaylightUI PrettyTooltipDB
