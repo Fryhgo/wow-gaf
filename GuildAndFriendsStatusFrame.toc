@@ -1,0 +1,28 @@
+## Interface: 120100, 120105, 16001
+## Title: GAF
+## Notes: Guild And Friends status frame by Fryhgo — Standalone, Edit Mode-movable Guild & Friends status bar with Blizzard Default, Dark Style, Dark Button, and custom LibSharedMedia font support.
+## Author: Fryhgo
+## X-Credits: DaForgeLayer (DFL UI)
+## Version: 1.0.31
+## X-License: MIT
+## X-Category: Interface Enhancements, HUDs, Guild, Social
+## SavedVariables: GAFStatusDB
+## IconTexture: Interface\AddOns\GuildAndFriendsStatusFrame\Media\icon
+## AddonCompartmentFunc: GAFStatus_OnAddonCompartmentClick
+## AddonCompartmentFuncOnEnter: GAFStatus_OnAddonCompartmentEnter
+## AddonCompartmentFuncOnLeave: GAFStatus_OnAddonCompartmentLeave
+## OptionalDeps: LibStub, CallbackHandler-1.0, LibDataBroker-1.1, LibDBIcon-1.0, LibEditMode, LibSharedMedia-3.0, SharedMedia, EllesmereUI, DaylightUI
+
+Libs\LibStub\LibStub.lua
+Libs\CallbackHandler-1.0\CallbackHandler-1.0.lua
+Libs\LibDataBroker-1.1\LibDataBroker-1.1.lua
+Libs\LibDBIcon-1.0\LibDBIcon-1.0.lua
+Libs\LibSharedMedia-3.0\LibSharedMedia-3.0.lua
+Libs\LibEditMode\namespaced.lua
+Libs\LibEditMode\embed.xml
+
+Locales.lua
+Config.lua
+OptionsPanel.lua
+Tooltip.lua
+Core.lua

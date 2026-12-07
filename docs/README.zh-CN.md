@@ -1,0 +1,23 @@
+# GAF — Guild And Friends status frame
+
+> **作者**: Fryhgo · **界面版本**: `16001` (WoW Forever) / `120100`, `120105` (Retail)  
+> [English](../README.md) | [Français](README.fr.md) | [Español](README.es.md) | [Deutsch](README.de.md) | [Português](README.pt.md) | [Italiano](README.it.md) | [Русский](README.ru.md) | [한국어](README.ko.md) | **简体中文** | [繁體中文](README.zh-TW.md)
+
+轻量、独立且支持编辑模式的 **公会与好友** 状态栏，内置 **暴雪默认**、**暗黑风格** 和 **暗黑按钮** 样式，支持 `LibSharedMedia-3.0` 字体与零污染安全点击。
+
+## 功能特性
+- **显示模式**：支持 **两者（公会与好友）**、**仅公会** 或 **仅好友**（无公会角色自动居中显示**好友**）。
+- **原生编辑模式**：`Ctrl + 右键` 点击状态栏直接打开编辑模式并自动选中 GAF；`Ctrl + 拖动` 可直接移动位置。
+- **消息计数**：默认 **两者（红 + 橙）**，支持 **未读（红）** 与 **自上次发言（橙）** 并可自定义颜色；内置 **已读防刷屏过滤**（默认 `1 分钟`）、**久未发言提醒**（`30 分钟` 至 `48+ 小时`）及底部脉冲发光。
+- **信息丰富的鼠标提示**：显示消息计数以及可选在线公会名单（`无` / `5` / `10` / `20`），支持 **职业颜色** 与 **玩家等级**。
+- **角色配置与快照**：支持按角色保存配置（`角色名-服务器`）、一键复制配置以及 **保存** / **恢复设置**。
+
+## 命令与快捷键
+- `/gaf` 或 **`Ctrl + Shift + 点击`** — 打开设置界面
+- `/gaf edit` 或 **`Ctrl + 右键`** — 打开编辑模式
+- `/gaf on` / `off`、`blizz`、`test`、`testreset`、`save`、`recall`、`reset`
+- **`Shift + 右键`** — 将消息计数清零
+- **`Alt + 左/右键`（公会）** — 发送自定义公会问候（可在设置中关闭）
+
+## 配套插件
+- `GuildAndFriendsStatusFrame_EllesmereUI` · `GuildAndFriendsStatusFrame_DaylightUI` · `GuildAndFriendsStatusFrame_PrettyTooltip`
