@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.0.40
+- Added AFK / DND status icons (`StatusIcon-Away`, `StatusIcon-DnD`) and an `issecretvalue(level)` guard to the online guildmate roster in `Tooltip.lua`.
+- Improved Options panel cohesion in `OptionsPanel.lua` & `Core.lua`: closes any open `ColorPickerFrame` on style switch or panel hide, disables skin/border/glow controls consistently for all custom styles (`CUSTOM_STYLES`), restricts `Border Size` to flat/button styles, and syncs visible Options controls from `NS.RefreshAll()`.
+
 ## v1.0.39
 - Fixed immediate font preview in `/gaf` Options by calling `NS.UpdateText(true)` from `NS.ApplyFont()` in `Core.lua` so changing font, size, outline, or shadow redraws and resizes immediately.
 

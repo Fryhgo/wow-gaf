@@ -14,6 +14,16 @@ local function refreshControls()
   end
 end
 
+local function closeColorPicker()
+  local cpf = _G.ColorPickerFrame
+  if cpf and cpf.IsShown and cpf:IsShown() then
+    cpf.cancelFunc = nil
+    cpf:Hide()
+  end
+end
+
+NS.RefreshOptionsPanel = refreshControls
+
 local function makeEditBox(parent, x, y, w, label, getFn, setFn)
   local title = parent:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
   title:SetPoint("TOPLEFT", parent, "TOPLEFT", x, y)
@@ -439,6 +449,7 @@ function NS.RegisterAddonSettings()
   makeDropdown(content, R_COL, -8, W, L.OPT_STYLE, NS.GetStyleChoices,
     function() return NS.db.frameStyle or "blizzard" end,
     function(v)
+      closeColorPicker()
       if NS.SetFrameStyle then
         NS.SetFrameStyle(v)
       else
@@ -555,6 +566,9 @@ function NS.RegisterAddonSettings()
   refreshCallbacks[#refreshCallbacks + 1] = function()
     local style = (NS.db and NS.db.frameStyle) or "blizzard"
     local isSuite = (style == "ellesmere" or style == "daylight")
+    local customDef = NS.CUSTOM_STYLES and NS.CUSTOM_STYLES[style]
+    local isCustom = isSuite or (customDef ~= nil)
+    local hasAccentFn = isCustom and customDef and type(customDef.accentFn) == "function"
     local isFlatLike = (style == "flat" or style == "darkbutton")
     local showU = NS.db.showUnread ~= false
     local gMode = NS.db.guildMsgMode or "both"
@@ -571,14 +585,14 @@ function NS.RegisterAddonSettings()
     setControlEnabled(outlineDropdown, style ~= "ellesmere")
     setControlEnabled(cornerModeDropdown, isFlatLike)
     setControlEnabled(cornerRadiusSlider, isFlatLike and (NS.db.cornerMode or "none") == "custom")
-    setControlEnabled(borderSizeSlider, not isSuite)
-    setControlEnabled(bgColorSwatch, not isSuite)
-    setControlEnabled(borderColorSwatch, (not isSuite) and (tonumber(NS.db.borderSize) or 0) > 0)
-    setControlEnabled(glowBorderCheckbox, not isSuite)
-    setControlEnabled(glowColorSwatch, (not isSuite) and NS.db.glowBorder == true)
-    setControlEnabled(innerGlowCheckbox, not isSuite)
-    setControlEnabled(innerGlowColorSwatch, (not isSuite) and NS.db.innerGlow == true)
-    setControlEnabled(msgGlowColorSwatch, (not isSuite) and NS.db.msgGlowEnabled ~= false)
+    setControlEnabled(borderSizeSlider, isFlatLike)
+    setControlEnabled(bgColorSwatch, not isCustom)
+    setControlEnabled(borderColorSwatch, (style == "blizzard") or (isFlatLike and (tonumber(NS.db.borderSize) or 0) > 0))
+    setControlEnabled(glowBorderCheckbox, not isCustom)
+    setControlEnabled(glowColorSwatch, (not isCustom) and NS.db.glowBorder == true)
+    setControlEnabled(innerGlowCheckbox, not isCustom)
+    setControlEnabled(innerGlowColorSwatch, (not isCustom) and NS.db.innerGlow == true)
+    setControlEnabled(msgGlowColorSwatch, (not isSuite) and (not hasAccentFn) and NS.db.msgGlowEnabled ~= false)
     setControlEnabled(unreadColorSwatch, showU)
     setControlEnabled(sinceSentColorSwatch, showU and (gMode == "since_sent" or gMode == "both"))
     local greetOn = NS.db.greetEnabled ~= false
@@ -596,6 +610,7 @@ function NS.RegisterAddonSettings()
   end
 
   panel:SetScript("OnShow", refreshControls)
+  panel:SetScript("OnHide", closeColorPicker)
 
   NS.optionsPanel = panel
   if _G.Settings and _G.Settings.RegisterCanvasLayoutCategory then

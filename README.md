@@ -27,7 +27,7 @@ A lightweight, standalone, Edit Mode-movable **Guild & Friends** status bar with
 - **Smart Transparency & Fade Effects**: Independent **Idle Alpha**, **Hover Alpha**, and **Alert Alpha** (`0%`–`100%`) sliders—keep the bar hidden (`0%`) or dimmed until you hover over it or an update/message alert occurs.
 - **Ultra-Compact Mode (`G` / `F`) & Auto-Size**: **Auto-Size (Font)** (enabled by default) measures your actual rendered text width/height + 1 extra badge character in any language or font size; toggle **Compact (`G / F`)** for single-letter labels or switch off Auto-Size to manually resize down to `60 px`.
 - **Multi-Language Support**: Full localization for `enUS`/`enGB`, `frFR`, `esES`/`esMX`, `deDE`, `ptBR`/`ptPT`, `itIT`, `ruRU`, `koKR`, `zhCN`, and `zhTW`.
-- **Event-Driven & Rich Tooltips**: Updates on roster/friend events without background polling; hover for online & message count breakdown plus an optional **Online Guild Roster** (`None` / `5` / `10` / `20`) with toggleable **Class Colors** and **Player Level**.
+- **Event-Driven & Rich Tooltips**: Updates on roster/friend events without background polling; hover for online & message count breakdown plus an optional **Online Guild Roster** (`None` / `5` / `10` / `20`) with toggleable **Class Colors**, **Player Level**, and **AFK / DND status icons**.
 
 ## Usage
 - `/gaf` — Open AddOn Settings (`Esc -> Options -> AddOns -> GAF — Guild And Friends status frame`)

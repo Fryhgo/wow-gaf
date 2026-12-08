@@ -24,6 +24,16 @@ function NS.HideTooltip()
   if GameTooltip then GameTooltip:Hide() end
 end
 
+local function getGuildStatusMarkup(status)
+  if not status or (_G.issecretvalue and _G.issecretvalue(status)) then return "" end
+  if status == 1 or status == _G.CHAT_FLAG_AFK or status == "<AFK>" then
+    return "|TInterface\\FriendsFrame\\StatusIcon-Away:0|t"
+  elseif status == 2 or status == _G.CHAT_FLAG_DND or status == "<DND>" then
+    return "|TInterface\\FriendsFrame\\StatusIcon-DnD:0|t"
+  end
+  return ""
+end
+
 local lastRefresh = 0
 local function requestRosterRefresh()
   local now = GetTime and GetTime() or 0
@@ -78,7 +88,7 @@ function NS.ShowGuildTooltip(anchor)
       local showColor = not NS.db or NS.db.guildTooltipClassColor ~= false
       local showLevel = not NS.db or NS.db.guildTooltipLevel ~= false
       for i = 1, total do
-        local name, _, _, level, _, zone, _, _, isOnline, _, classFileName = _G.GetGuildRosterInfo(i)
+        local name, _, _, level, _, zone, _, _, isOnline, status, classFileName = _G.GetGuildRosterInfo(i)
         if isOnline and name and not (_G.issecretvalue and _G.issecretvalue(name)) then
           totalOnlineFound = totalOnlineFound + 1
           if listed < rosterLimit then
@@ -88,15 +98,17 @@ function NS.ShowGuildTooltip(anchor)
             end
             listed = listed + 1
             local dispName = (_G.Ambiguate and _G.Ambiguate(name, "none")) or name
+            local statusIcon = getGuildStatusMarkup(status)
             local r, g, b = 1, 1, 1
             if showColor and classFileName then
               local cc = (_G.C_ClassColor and _G.C_ClassColor.GetClassColor and _G.C_ClassColor.GetClassColor(classFileName))
                 or (classColors and classColors[classFileName])
               if cc then r, g, b = cc.r, cc.g, cc.b end
             end
-            local leftText = (showLevel and level and level > 0)
-              and ("|cffaaaaaa" .. tostring(level) .. "|r " .. dispName)
-              or dispName
+            local safeLevel = (level and not (_G.issecretvalue and _G.issecretvalue(level)) and level > 0) and level or nil
+            local leftText = (showLevel and safeLevel)
+              and (statusIcon .. "|cffaaaaaa" .. tostring(safeLevel) .. "|r " .. dispName)
+              or (statusIcon .. dispName)
             local zoneText = (zone and not (_G.issecretvalue and _G.issecretvalue(zone))) and zone or ""
             tip:AddDoubleLine(leftText, zoneText, r, g, b, 0.65, 0.65, 0.68)
           end

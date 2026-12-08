@@ -941,6 +941,9 @@ function NS.RefreshAll()
     NS.ApplyLayout()
   end
   NS.ApplyAlpha(false)
+  if NS.RefreshOptionsPanel and NS.optionsPanel and NS.optionsPanel:IsShown() then
+    NS.RefreshOptionsPanel()
+  end
 end
 
 function NS.TestMessages()
