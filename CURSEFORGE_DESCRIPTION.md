@@ -11,7 +11,7 @@ Never miss a message from your guild and friends again!
 Whether you're raiding, running dungeons, or leveling an alt, keeping track of your guild and friends shouldn't mean opening menus or missing messages because you're on the wrong chat tab.
 
 * **See Who's Online at a Glance**: Shows your online Guild members and total Friends (Character + Battle.net) in one clean, compact bar—or switch **Display Mode** to **Guild Only** or **Friends Only** (and automatically switches to **Friends-only** on unguilded characters).
-* **Never Miss Important Messages**: Even when your Guild or Whisper chat tab is hidden, GAF shows a clear badge (**`!`** &rarr; `2`, `3`...) and a gentle pulsing glow along the bottom of the bar so you know someone is talking.
+* **Never Miss Important Messages**: Even when your Guild or Whisper chat tab is hidden, GAF shows a clear badge (**`!`** → `2`, `3`...) and a gentle pulsing glow along the bottom of the bar so you know someone is talking.
 * **Spot Returning Friends & Guildmates**: If someone who hasn't spoken in 30 min to 48+ hours finally says something, GAF highlights it with a special cyan alert (`*`) so you don't miss them.
 * **No Spam Inflation**: If one person sends 10 lines in a row within 1 minute (configurable `1`–`60` min), GAF's **Seen Filter** counts them once instead of blowing up your badge.
 * **Greet Your Guild in One Click**: Hold `Alt` and click the Guild side to instantly say *"Hello!"* or *"Have a good game ++"* in your language—or write your own custom phrases (can be toggled on/off in Options).
@@ -25,9 +25,9 @@ Whether you're raiding, running dungeons, or leveling an alt, keeping track of y
 ### 1. First-Time Setup (30 Seconds)
 1. Install and enable **GAF** in your AddOns menu.
 2. **Move & Resize**:
-   * **`Ctrl + Right-Click`** on the bar to open **Edit Mode** with GAF **automatically selected** so you can drag it and adjust its look right away (standard `Esc` &rarr; **Edit Mode** leaves other frames untouched until you click GAF).
+   * **`Ctrl + Right-Click`** on the bar to open **Edit Mode** with GAF **automatically selected** so you can drag it and adjust its look right away (standard `Esc` → **Edit Mode** leaves other frames untouched until you click GAF).
    * **Or** hold `Ctrl + Left-Drag` anywhere on the bar to move it directly.
-3. **Open Full Settings**: Type **`/gaf`** in chat, press **`Ctrl + Shift + Click`** on the bar, or click the Minimap / AddOn Compartment icon.
+3. **Open Full Settings**: Type **`/gaf`** in chat, press **`Ctrl + Shift + Click`** on the bar, or click the Minimap / AddOn Compartment icon to open the **4-tab Options panel** (**General**, **Frame & Colors**, **Messages & Tabs**, **Sound**).
 
 ### 2. Mouse & Keyboard Shortcuts
 
@@ -50,7 +50,8 @@ Whether you're raiding, running dungeons, or leveling an alt, keeping track of y
 * **Automatic Reset**: Counters automatically clear to `0` as soon as you switch to that chat tab, focus `/g` or `/o` to type, send a message in Guild chat, or open the Guild/Friends window.
 * **Seen Filter** *(default: 1 min)*: Ignores repeat messages from someone who already spoke within the last `1` / `5` / `15` / `30` / `45` / `60` minutes (or turn `Off` to count every message).
 * **Special Warning** *(default: 4+ hours)*: Alerts you in chat and highlights the bar in cyan (`*`) when someone speaks after being silent for `30 min`, `1h`, `2h`, `4+`, `8+`, `12+`, `24+` or `48+` hours.
-* **Bottom Message Glow**: A smooth pulsing highlight (orange by default, customizable color, or automatically synced to your **EllesmereUI** / **DaylightUI** accent color) appears under Guild or Friends whenever messages are waiting.
+* **Bottom & Discreet Notification Animations**: Choose **Bottom Glow**, **Inner Glow**, **Iridescent Shimmer**, **Border Pulse**, or **Soft Breath** with a **Notification Opacity** cap, **Fade Smooth Filter** (`Fast` / `Smooth` / `Ultra-Smooth`), and automatic **EllesmereUI** / **DaylightUI** accent sync.
+* **Subtle Sound Alerts & Visible Chat Tab Awareness**: Plays a gentle SMS-style in-game chime (12 built-in sounds + `LibSharedMedia-3.0` support) when counters increase, respects **all visible & undocked floating chat windows**, and includes a **No-Spam After My Msg** (`5s`–`60s`) cooldown after you message your guild or a specific friend.
 
 ### 4. Customizing, Saving & Alts
 * **Your Own Greetings**: In `/gaf`, leave the custom greeting boxes blank to use automatic translations, or type your own **Alt+Left** and **Alt+Right** guild messages.
@@ -75,7 +76,7 @@ Three **native companion plugins** are **bundled directly in the GAF download** 
 * **GAF — EllesmereUI** *(Native Plugin)*: Automatically syncs with your `/eui` theme, panel colors, accent border, and font (when selected or on default style).
 * **GAF — DaylightUI** *(Native Plugin)*: Automatically syncs with your active Daylight UI Palette, opacity, and accent color.
 * **GAF — PrettyTooltip** *(Native Plugin)*: Automatically skins GAF's tooltip with PrettyTooltip's dark warm-parchment style (`backdropAlpha`, `tooltipScale`, and header band) without touching Blizzard's global tooltip, plus adds an optional **PrettyTooltip** bar style.
-* **Using DFL UI?** Open `/dfl` &rarr; **Top bar** &rarr; uncheck **"Guild and friends under the map"** so you don't see two bars.
+* **Using DFL UI?** Open `/dfl` → **Top bar** → uncheck **"Guild and friends under the map"** so you don't see two bars.
 
 ---
 
@@ -108,7 +109,8 @@ Three **native companion plugins** are **bundled directly in the GAF download** 
 * **Pixel-Perfect Rendering & Animations**:
   * Built-in styles: **Blizzard Default** (default), **Dark Style** (`#0F0F13` @ `85%` bg, `#030303` @ `95%` border, outer dark glow), and **Dark Button** (bevelled surface + inner vignette), with **Square (`0 px`)** corners by default and `Auto-Scale` rounded corners capped at `<= 3 px`.
   * `WHITE8X8` textures with `SetSnapToPixelGrid(false)`, `SetTexelSnappingBias(0)`, `PixelUtil.GetNearestPixelSize`, `64x64` anti-aliased corner textures (`corner_fill.tga`, `corner_border.tga`), and 4-edge gradient **Inner Glow**.
-  * Bottom message glow uses native `AnimationGroup` (`BOUNCE`, `IN_OUT`, `0.25`–`1.0` alpha) + `SetGradient("VERTICAL", ...)`.
+  * 5 discreet notification animations (**Bottom Glow**, **Inner Glow**, **Iridescent Shimmer**, **Border Pulse**, **Soft Breath**) use native `AnimationGroup` (`BOUNCE`, `IN_OUT`, `Fade Smooth Filter`) + `SetGradient("VERTICAL" / "HORIZONTAL", ...)` with configurable `msgGlowOpacity`.
+  * `/gaf` Options uses native Blizzard folder tabs (`UI-OptionsFrame-ActiveTab` / `UI-OptionsFrame-InActiveTab`) inside a bordered `BackdropTemplate` container with `UIPanelScrollFrameTemplate` across 4 sub-tabs (**General**, **Frame & Colors**, **Messages & Tabs**, **Sound**).
 * **Full Multi-Part Name & SavedVariables Handling**:
   * Profiles and snapshots in `GAFStatusDB` are keyed by complete `Name-Realm` (`UnitFullName("player")` / `GetNormalizedRealmName()`), and `isSelfMessage` matches `UnitGUID("player")`, exact `me`, or exact `me .. "-" .. myRealm` so characters with identical first parts and different second parts never collide.
   * `Save Settings` writes `GAFStatusDB.savedSnapshots[charKey]` (including a sorted Lua-literal `exported` string) to `WTF\Account\<ACCOUNT>\SavedVariables\GuildAndFriendsStatusFrame.lua` on `/reload` or logout.

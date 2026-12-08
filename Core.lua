@@ -21,8 +21,7 @@ local BLIZZ_BACKDROP = {
   insets = { left = 3, right = 3, top = 3, bottom = 3 },
 }
 
-local frame, glowFrame, glowRings, innerGlowEdges, guildMsgGlow, friendsMsgGlow, bgTex, bgTop, bgBot, bgMid, cornerFills
-local cornerBorders, edges, centerSep, btnSheen, btnInnerTop, btnInnerBot, gl, fr, btnGuild, btnFriends
+local frame, mainParts, guildMsgGlow, friendsMsgGlow, gl, fr, btnGuild, btnFriends
 local pendingLayout, pendingPosLayout, pendingButtons, pendingVis
 local updateQueued = false
 local lastGuildRaw, lastFriendsRaw, lastColorSig, lastInGuild
@@ -146,23 +145,24 @@ local function setTexGroupShown(tbl, shown)
   end
 end
 
-local function hideFlatRoundedParts()
-  bgTex:Hide()
-  bgTop:Hide()
-  bgBot:Hide()
-  bgMid:Hide()
-  if btnSheen then btnSheen:Hide() end
-  if btnInnerTop then btnInnerTop:Hide() end
-  if btnInnerBot then btnInnerBot:Hide() end
-  setTexGroupShown(cornerFills, false)
-  setTexGroupShown(cornerBorders, false)
-  setTexGroupShown(edges, false)
+local function hideFlatRoundedParts(parts)
+  if not parts then return end
+  if parts.bgTex then parts.bgTex:Hide() end
+  if parts.bgTop then parts.bgTop:Hide() end
+  if parts.bgBot then parts.bgBot:Hide() end
+  if parts.bgMid then parts.bgMid:Hide() end
+  if parts.btnSheen then parts.btnSheen:Hide() end
+  if parts.btnInnerTop then parts.btnInnerTop:Hide() end
+  if parts.btnInnerBot then parts.btnInnerBot:Hide() end
+  setTexGroupShown(parts.cornerFills, false)
+  setTexGroupShown(parts.cornerBorders, false)
+  setTexGroupShown(parts.edges, false)
 end
 
-local function resolveCornerRadius(db)
+local function resolveCornerRadius(targetFrame, db)
   local mode = db.cornerMode or "none"
   if mode == "none" then return 0 end
-  local w, h = frame:GetWidth(), frame:GetHeight()
+  local w, h = targetFrame:GetWidth(), targetFrame:GetHeight()
   local maxR = math.max(0, math.floor(math.min(w, h) / 2))
   if mode == "auto" then
     local r = math.floor(math.min(w, h) * 0.12 + 0.5)
@@ -185,39 +185,46 @@ end
 
 NS.GetDisplayFlags = getDisplayFlags
 
-local function applyDivider(style, bc)
-  if not centerSep or not NS.db then return end
-  local showGuild, showFriends = getDisplayFlags()
-  if not (showGuild and showFriends) or NS.db.showDivider == false then
-    centerSep:Hide()
+local function applyDivider(targetFrame, parts, style, bc, showDividerOverride)
+  local sep = parts and parts.centerSep
+  if not sep or not NS.db then return end
+  local showDiv = showDividerOverride
+  if showDiv == nil then
+    local showGuild, showFriends = getDisplayFlags()
+    showDiv = showGuild and showFriends and (NS.db.showDivider ~= false)
+  end
+  if not showDiv then
+    sep:Hide()
     return
   end
-  centerSep:Show()
-  centerSep:ClearAllPoints()
-  centerSep:SetPoint("TOP", frame, "TOP", 0, -4)
-  centerSep:SetPoint("BOTTOM", frame, "BOTTOM", 0, 4)
-  centerSep:SetWidth(pxSize(1))
+  sep:Show()
+  sep:ClearAllPoints()
+  sep:SetPoint("TOP", targetFrame, "TOP", 0, -4)
+  sep:SetPoint("BOTTOM", targetFrame, "BOTTOM", 0, 4)
+  sep:SetWidth(pxSize(1))
   if style == "blizzard" then
-    centerSep:SetColorTexture(0.55, 0.55, 0.58, 0.45)
+    sep:SetColorTexture(0.55, 0.55, 0.58, 0.45)
   else
     local c = bc or NS.DEFAULTS.borderColor
-    centerSep:SetColorTexture(c.r, c.g, c.b, math.max(0.35, (c.a or 1) * 0.75))
+    sep:SetColorTexture(c.r, c.g, c.b, math.max(0.35, (c.a or 1) * 0.75))
   end
 end
 
-local function applyGlow(db, r)
-  if not glowFrame or not glowRings then return end
+local function applyGlow(targetFrame, parts, db, r)
+  local gf = parts and parts.glowFrame
+  local gr = parts and parts.glowRings
+  if not gf or not gr then return end
   if not (db and db.glowBorder) then
-    glowFrame:Hide()
+    gf:Hide()
     return
   end
-  glowFrame:Show()
+  gf:Show()
   local gc = db.glowColor or NS.DEFAULTS.glowColor
   local ga = gc.a or 0.55
   local alphas = { 0.55 * ga, 0.25 * ga }
   local offsets = { 2, 4 }
 
-  for idx, ring in ipairs(glowRings) do
+  for idx, ring in ipairs(gr) do
     local off = pxSize(offsets[idx])
     local a = alphas[idx]
     local cR = (r > 0) and (r + offsets[idx]) or 0
@@ -225,23 +232,23 @@ local function applyGlow(db, r)
       t:SetColorTexture(gc.r, gc.g, gc.b, a)
     end
     ring.edges.top:ClearAllPoints()
-    ring.edges.top:SetPoint("TOPLEFT", frame, "TOPLEFT", cR - off, off)
-    ring.edges.top:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -cR + off, off)
+    ring.edges.top:SetPoint("TOPLEFT", targetFrame, "TOPLEFT", cR - off, off)
+    ring.edges.top:SetPoint("TOPRIGHT", targetFrame, "TOPRIGHT", -cR + off, off)
     ring.edges.top:SetHeight(off)
 
     ring.edges.bottom:ClearAllPoints()
-    ring.edges.bottom:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", cR - off, -off)
-    ring.edges.bottom:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -cR + off, -off)
+    ring.edges.bottom:SetPoint("BOTTOMLEFT", targetFrame, "BOTTOMLEFT", cR - off, -off)
+    ring.edges.bottom:SetPoint("BOTTOMRIGHT", targetFrame, "BOTTOMRIGHT", -cR + off, -off)
     ring.edges.bottom:SetHeight(off)
 
     ring.edges.left:ClearAllPoints()
-    ring.edges.left:SetPoint("TOPLEFT", frame, "TOPLEFT", -off, -cR + off)
-    ring.edges.left:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", -off, cR - off)
+    ring.edges.left:SetPoint("TOPLEFT", targetFrame, "TOPLEFT", -off, -cR + off)
+    ring.edges.left:SetPoint("BOTTOMLEFT", targetFrame, "BOTTOMLEFT", -off, cR - off)
     ring.edges.left:SetWidth(off)
 
     ring.edges.right:ClearAllPoints()
-    ring.edges.right:SetPoint("TOPRIGHT", frame, "TOPRIGHT", off, -cR + off)
-    ring.edges.right:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", off, cR - off)
+    ring.edges.right:SetPoint("TOPRIGHT", targetFrame, "TOPRIGHT", off, -cR + off)
+    ring.edges.right:SetPoint("BOTTOMRIGHT", targetFrame, "BOTTOMRIGHT", off, cR - off)
     ring.edges.right:SetWidth(off)
 
     if cR > 0 then
@@ -250,20 +257,21 @@ local function applyGlow(db, r)
         c:SetSize(cR, cR)
         c:SetVertexColor(gc.r, gc.g, gc.b, a)
       end
-      ring.corners.tl:ClearAllPoints(); ring.corners.tl:SetPoint("TOPLEFT", frame, "TOPLEFT", -off, off)
-      ring.corners.tr:ClearAllPoints(); ring.corners.tr:SetPoint("TOPRIGHT", frame, "TOPRIGHT", off, off)
-      ring.corners.bl:ClearAllPoints(); ring.corners.bl:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", -off, -off)
-      ring.corners.br:ClearAllPoints(); ring.corners.br:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", off, -off)
+      ring.corners.tl:ClearAllPoints(); ring.corners.tl:SetPoint("TOPLEFT", targetFrame, "TOPLEFT", -off, off)
+      ring.corners.tr:ClearAllPoints(); ring.corners.tr:SetPoint("TOPRIGHT", targetFrame, "TOPRIGHT", off, off)
+      ring.corners.bl:ClearAllPoints(); ring.corners.bl:SetPoint("BOTTOMLEFT", targetFrame, "BOTTOMLEFT", -off, -off)
+      ring.corners.br:ClearAllPoints(); ring.corners.br:SetPoint("BOTTOMRIGHT", targetFrame, "BOTTOMRIGHT", off, -off)
     else
       setTexGroupShown(ring.corners, false)
     end
   end
 end
 
-local function applyInnerGlow(db, inset, hide)
-  if not innerGlowEdges then return end
+local function applyInnerGlow(targetFrame, parts, db, inset, hide)
+  local ig = parts and parts.innerGlowEdges
+  if not ig then return end
   if hide or db.innerGlow ~= true then
-    setTexGroupShown(innerGlowEdges, false)
+    setTexGroupShown(ig, false)
     return
   end
 
@@ -271,241 +279,480 @@ local function applyInnerGlow(db, inset, hide)
   local r, g, b = gc.r or 0, gc.g or 0, gc.b or 0
   local a = gc.a ~= nil and gc.a or 0.55
   if a <= 0 then
-    setTexGroupShown(innerGlowEdges, false)
+    setTexGroupShown(ig, false)
     return
   end
 
   local pad = math.max(0, inset or 0)
-  local depth = math.max(4, math.min(10, math.floor(((frame and frame:GetHeight()) or 24) * 0.35 + 0.5)))
+  local depth = math.max(4, math.min(10, math.floor(((targetFrame and targetFrame:GetHeight()) or 24) * 0.35 + 0.5)))
 
-  setTexGroupShown(innerGlowEdges, true)
-  innerGlowEdges.top:ClearAllPoints()
-  innerGlowEdges.top:SetPoint("TOPLEFT", frame, "TOPLEFT", pad, -pad)
-  innerGlowEdges.top:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -pad, -pad)
-  innerGlowEdges.top:SetHeight(depth)
+  setTexGroupShown(ig, true)
+  ig.top:ClearAllPoints()
+  ig.top:SetPoint("TOPLEFT", targetFrame, "TOPLEFT", pad, -pad)
+  ig.top:SetPoint("TOPRIGHT", targetFrame, "TOPRIGHT", -pad, -pad)
+  ig.top:SetHeight(depth)
 
-  innerGlowEdges.bottom:ClearAllPoints()
-  innerGlowEdges.bottom:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", pad, pad)
-  innerGlowEdges.bottom:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -pad, pad)
-  innerGlowEdges.bottom:SetHeight(depth)
+  ig.bottom:ClearAllPoints()
+  ig.bottom:SetPoint("BOTTOMLEFT", targetFrame, "BOTTOMLEFT", pad, pad)
+  ig.bottom:SetPoint("BOTTOMRIGHT", targetFrame, "BOTTOMRIGHT", -pad, pad)
+  ig.bottom:SetHeight(depth)
 
-  innerGlowEdges.left:ClearAllPoints()
-  innerGlowEdges.left:SetPoint("TOPLEFT", frame, "TOPLEFT", pad, -pad)
-  innerGlowEdges.left:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", pad, pad)
-  innerGlowEdges.left:SetWidth(depth)
+  ig.left:ClearAllPoints()
+  ig.left:SetPoint("TOPLEFT", targetFrame, "TOPLEFT", pad, -pad)
+  ig.left:SetPoint("BOTTOMLEFT", targetFrame, "BOTTOMLEFT", pad, pad)
+  ig.left:SetWidth(depth)
 
-  innerGlowEdges.right:ClearAllPoints()
-  innerGlowEdges.right:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -pad, -pad)
-  innerGlowEdges.right:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -pad, pad)
-  innerGlowEdges.right:SetWidth(depth)
+  ig.right:ClearAllPoints()
+  ig.right:SetPoint("TOPRIGHT", targetFrame, "TOPRIGHT", -pad, -pad)
+  ig.right:SetPoint("BOTTOMRIGHT", targetFrame, "BOTTOMRIGHT", -pad, pad)
+  ig.right:SetWidth(depth)
 
-  if innerGlowEdges.top.SetGradient and _G.CreateColor then
+  if ig.top.SetGradient and _G.CreateColor then
     local cEdge = _G.CreateColor(r, g, b, a)
     local cZero = _G.CreateColor(r, g, b, 0)
-    pcall(innerGlowEdges.top.SetGradient, innerGlowEdges.top, "VERTICAL", cZero, cEdge)
-    pcall(innerGlowEdges.bottom.SetGradient, innerGlowEdges.bottom, "VERTICAL", cEdge, cZero)
-    pcall(innerGlowEdges.left.SetGradient, innerGlowEdges.left, "HORIZONTAL", cEdge, cZero)
-    pcall(innerGlowEdges.right.SetGradient, innerGlowEdges.right, "HORIZONTAL", cZero, cEdge)
+    pcall(ig.top.SetGradient, ig.top, "VERTICAL", cZero, cEdge)
+    pcall(ig.bottom.SetGradient, ig.bottom, "VERTICAL", cEdge, cZero)
+    pcall(ig.left.SetGradient, ig.left, "HORIZONTAL", cEdge, cZero)
+    pcall(ig.right.SetGradient, ig.right, "HORIZONTAL", cZero, cEdge)
   else
-    for _, t in pairs(innerGlowEdges) do
+    for _, t in pairs(ig) do
       t:SetColorTexture(r, g, b, a * 0.35)
     end
   end
 end
 
-function NS.ApplySkin()
-  if not frame or not NS.db then return end
-  local db = NS.db
-  local style = db.frameStyle or "blizzard"
+function NS.CreateSkinParts(targetFrame, opts)
+  opts = opts or {}
+  local strata = targetFrame:GetFrameStrata() or "LOW"
+  local gf = CreateFrame("Frame", nil, targetFrame)
+  gf:SetFrameStrata(strata)
+  gf:SetFrameLevel(math.max(0, targetFrame:GetFrameLevel() - 1))
+  gf:SetAllPoints(targetFrame)
+
+  local function makeGlowCorner(texPath, x1, x2, y1, y2)
+    local t = makePixelTex(gf, "BACKGROUND", -8, texPath)
+    t:SetTexCoord(x1, x2, y1, y2)
+    return t
+  end
+
+  local gr = {}
+  for i = 1, 2 do
+    gr[i] = {
+      edges = {
+        top = makePixelTex(gf, "BACKGROUND", -8, WHITE8X8),
+        bottom = makePixelTex(gf, "BACKGROUND", -8, WHITE8X8),
+        left = makePixelTex(gf, "BACKGROUND", -8, WHITE8X8),
+        right = makePixelTex(gf, "BACKGROUND", -8, WHITE8X8),
+      },
+      corners = {
+        tl = makeGlowCorner(CORNER_BORDER_TEX, 0, 1, 0, 1),
+        tr = makeGlowCorner(CORNER_BORDER_TEX, 1, 0, 0, 1),
+        bl = makeGlowCorner(CORNER_BORDER_TEX, 0, 1, 1, 0),
+        br = makeGlowCorner(CORNER_BORDER_TEX, 1, 0, 1, 0),
+      },
+    }
+  end
+
+  local bgT = makePixelTex(targetFrame, "BACKGROUND", -8, WHITE8X8)
+  bgT:SetAllPoints()
+
+  local ig = {
+    top = makePixelTex(targetFrame, "ARTWORK", 0, WHITE8X8),
+    bottom = makePixelTex(targetFrame, "ARTWORK", 0, WHITE8X8),
+    left = makePixelTex(targetFrame, "ARTWORK", 0, WHITE8X8),
+    right = makePixelTex(targetFrame, "ARTWORK", 0, WHITE8X8),
+  }
+  setTexGroupShown(ig, false)
+
+  local function makeCorner(texPath, point, x1, x2, y1, y2, layer, sub)
+    local t = makePixelTex(targetFrame, layer, sub, texPath)
+    t:SetPoint(point, targetFrame, point, 0, 0)
+    t:SetTexCoord(x1, x2, y1, y2)
+    return t
+  end
+
+  return {
+    glowFrame = gf,
+    glowRings = gr,
+    bgTex = bgT,
+    bgTop = makePixelTex(targetFrame, "BACKGROUND", -8, WHITE8X8),
+    bgBot = makePixelTex(targetFrame, "BACKGROUND", -8, WHITE8X8),
+    bgMid = makePixelTex(targetFrame, "BACKGROUND", -8, WHITE8X8),
+    innerGlowEdges = ig,
+    cornerFills = {
+      tl = makeCorner(CORNER_FILL_TEX, "TOPLEFT", 0, 1, 0, 1, "BACKGROUND", -8),
+      tr = makeCorner(CORNER_FILL_TEX, "TOPRIGHT", 1, 0, 0, 1, "BACKGROUND", -8),
+      bl = makeCorner(CORNER_FILL_TEX, "BOTTOMLEFT", 0, 1, 1, 0, "BACKGROUND", -8),
+      br = makeCorner(CORNER_FILL_TEX, "BOTTOMRIGHT", 1, 0, 1, 0, "BACKGROUND", -8),
+    },
+    cornerBorders = {
+      tl = makeCorner(CORNER_BORDER_TEX, "TOPLEFT", 0, 1, 0, 1, "BORDER", 0),
+      tr = makeCorner(CORNER_BORDER_TEX, "TOPRIGHT", 1, 0, 0, 1, "BORDER", 0),
+      bl = makeCorner(CORNER_BORDER_TEX, "BOTTOMLEFT", 0, 1, 1, 0, "BORDER", 0),
+      br = makeCorner(CORNER_BORDER_TEX, "BOTTOMRIGHT", 1, 0, 1, 0, "BORDER", 0),
+    },
+    edges = {
+      top = makePixelTex(targetFrame, "BORDER", 0, WHITE8X8),
+      bottom = makePixelTex(targetFrame, "BORDER", 0, WHITE8X8),
+      left = makePixelTex(targetFrame, "BORDER", 0, WHITE8X8),
+      right = makePixelTex(targetFrame, "BORDER", 0, WHITE8X8),
+    },
+    centerSep = opts.withDivider ~= false and makePixelTex(targetFrame, "ARTWORK", 1, WHITE8X8) or nil,
+    btnSheen = makePixelTex(targetFrame, "BACKGROUND", -4, WHITE8X8),
+    btnInnerTop = makePixelTex(targetFrame, "ARTWORK", 0, WHITE8X8),
+    btnInnerBot = makePixelTex(targetFrame, "ARTWORK", 0, WHITE8X8),
+    guildText = opts.guildText,
+    friendsText = opts.friendsText,
+  }
+end
+
+function NS.ApplyStyleToParts(targetFrame, parts, db, styleOverride, showDividerOverride)
+  if not targetFrame or not parts or not db then return end
+  local style = styleOverride or db.frameStyle or "blizzard"
   local bg = db.bgColor or NS.DEFAULTS.bgColor
   local bc = db.borderColor or NS.DEFAULTS.borderColor
 
   local custom = NS.CUSTOM_STYLES[style]
   if custom and type(custom.applyFn) == "function" then
-    frame:SetBackdrop(nil)
-    hideFlatRoundedParts()
-    applyDivider(style, bc)
-    applyGlow(db, 0)
-    applyInnerGlow(db, 0, true)
-    pcall(custom.applyFn, NS.GetAPIFrame(), db)
+    if targetFrame.SetBackdrop then targetFrame:SetBackdrop(nil) end
+    hideFlatRoundedParts(parts)
+    applyDivider(targetFrame, parts, style, bc, showDividerOverride)
+    applyGlow(targetFrame, parts, db, 0)
+    applyInnerGlow(targetFrame, parts, db, 0, true)
+    pcall(custom.applyFn, {
+      frame = targetFrame,
+      bg = parts.bgTex,
+      edges = parts.edges,
+      guildText = parts.guildText,
+      friendsText = parts.friendsText,
+    }, db)
     return
   end
 
   if style == "blizzard" then
-    hideFlatRoundedParts()
-    frame:SetBackdrop(BLIZZ_BACKDROP)
-    frame:SetBackdropColor(bg.r, bg.g, bg.b, bg.a)
-    frame:SetBackdropBorderColor(bc.r, bc.g, bc.b, bc.a)
-    applyDivider(style, bc)
-    applyGlow(db, 4)
-    applyInnerGlow(db, 3, false)
+    hideFlatRoundedParts(parts)
+    if targetFrame.SetBackdrop then
+      targetFrame:SetBackdrop(BLIZZ_BACKDROP)
+      targetFrame:SetBackdropColor(bg.r, bg.g, bg.b, bg.a)
+      targetFrame:SetBackdropBorderColor(bc.r, bc.g, bc.b, bc.a)
+    end
+    applyDivider(targetFrame, parts, style, bc, showDividerOverride)
+    applyGlow(targetFrame, parts, db, 4)
+    applyInnerGlow(targetFrame, parts, db, 3, false)
     return
   end
 
   -- Dark Style & Dark Button (Sleek bevelled)
-  frame:SetBackdrop(nil)
-  applyDivider(style, bc)
+  if targetFrame.SetBackdrop then targetFrame:SetBackdrop(nil) end
+  applyDivider(targetFrame, parts, style, bc, showDividerOverride)
 
-  local r = resolveCornerRadius(db)
-  applyGlow(db, r)
+  local r = resolveCornerRadius(targetFrame, db)
+  applyGlow(targetFrame, parts, db, r)
   local bRaw = math.max(0, math.min(3, tonumber(db.borderSize) or 1))
   local bSize = bRaw > 0 and pxSize(bRaw) or 0
-  applyInnerGlow(db, bSize, false)
+  applyInnerGlow(targetFrame, parts, db, bSize, false)
 
   if style == "darkbutton" then
     local inset = math.max(bSize, r > 0 and math.floor(r * 0.45) or 1)
-    if btnSheen then
-      btnSheen:Show()
-      btnSheen:ClearAllPoints()
-      btnSheen:SetPoint("TOPLEFT", frame, "TOPLEFT", bSize, -bSize)
-      btnSheen:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -bSize, bSize)
-      if btnSheen.SetGradient and _G.CreateColor then
-        pcall(btnSheen.SetGradient, btnSheen, "VERTICAL", _G.CreateColor(0, 0, 0, 0.22), _G.CreateColor(1, 1, 1, 0.06))
+    if parts.btnSheen then
+      parts.btnSheen:Show()
+      parts.btnSheen:ClearAllPoints()
+      parts.btnSheen:SetPoint("TOPLEFT", targetFrame, "TOPLEFT", bSize, -bSize)
+      parts.btnSheen:SetPoint("BOTTOMRIGHT", targetFrame, "BOTTOMRIGHT", -bSize, bSize)
+      if parts.btnSheen.SetGradient and _G.CreateColor then
+        pcall(parts.btnSheen.SetGradient, parts.btnSheen, "VERTICAL", _G.CreateColor(0, 0, 0, 0.22), _G.CreateColor(1, 1, 1, 0.06))
       else
-        btnSheen:SetColorTexture(1, 1, 1, 0.03)
+        parts.btnSheen:SetColorTexture(1, 1, 1, 0.03)
       end
     end
-    if btnInnerTop then
-      btnInnerTop:Show()
-      btnInnerTop:ClearAllPoints()
-      btnInnerTop:SetPoint("TOPLEFT", frame, "TOPLEFT", inset, -bSize)
-      btnInnerTop:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -inset, -bSize)
-      btnInnerTop:SetHeight(pxSize(1))
-      btnInnerTop:SetColorTexture(1, 1, 1, 0.10)
+    if parts.btnInnerTop then
+      parts.btnInnerTop:Show()
+      parts.btnInnerTop:ClearAllPoints()
+      parts.btnInnerTop:SetPoint("TOPLEFT", targetFrame, "TOPLEFT", inset, -bSize)
+      parts.btnInnerTop:SetPoint("TOPRIGHT", targetFrame, "TOPRIGHT", -inset, -bSize)
+      parts.btnInnerTop:SetHeight(pxSize(1))
+      parts.btnInnerTop:SetColorTexture(1, 1, 1, 0.10)
     end
-    if btnInnerBot then
-      btnInnerBot:Show()
-      btnInnerBot:ClearAllPoints()
-      btnInnerBot:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", inset, bSize)
-      btnInnerBot:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -inset, bSize)
-      btnInnerBot:SetHeight(pxSize(1))
-      btnInnerBot:SetColorTexture(0, 0, 0, 0.45)
+    if parts.btnInnerBot then
+      parts.btnInnerBot:Show()
+      parts.btnInnerBot:ClearAllPoints()
+      parts.btnInnerBot:SetPoint("BOTTOMLEFT", targetFrame, "BOTTOMLEFT", inset, bSize)
+      parts.btnInnerBot:SetPoint("BOTTOMRIGHT", targetFrame, "BOTTOMRIGHT", -inset, bSize)
+      parts.btnInnerBot:SetHeight(pxSize(1))
+      parts.btnInnerBot:SetColorTexture(0, 0, 0, 0.45)
     end
   else
-    if btnSheen then btnSheen:Hide() end
-    if btnInnerTop then btnInnerTop:Hide() end
-    if btnInnerBot then btnInnerBot:Hide() end
+    if parts.btnSheen then parts.btnSheen:Hide() end
+    if parts.btnInnerTop then parts.btnInnerTop:Hide() end
+    if parts.btnInnerBot then parts.btnInnerBot:Hide() end
   end
 
   if r <= 0 then
-    bgTop:Hide()
-    bgBot:Hide()
-    bgMid:Hide()
-    setTexGroupShown(cornerFills, false)
-    setTexGroupShown(cornerBorders, false)
-    bgTex:Show()
-    bgTex:SetColorTexture(bg.r, bg.g, bg.b, bg.a)
+    parts.bgTop:Hide()
+    parts.bgBot:Hide()
+    parts.bgMid:Hide()
+    setTexGroupShown(parts.cornerFills, false)
+    setTexGroupShown(parts.cornerBorders, false)
+    parts.bgTex:Show()
+    parts.bgTex:SetColorTexture(bg.r, bg.g, bg.b, bg.a)
   else
-    bgTex:Hide()
-    bgTop:Show()
-    bgBot:Show()
-    bgMid:Show()
-    bgTop:SetColorTexture(bg.r, bg.g, bg.b, bg.a)
-    bgBot:SetColorTexture(bg.r, bg.g, bg.b, bg.a)
-    bgMid:SetColorTexture(bg.r, bg.g, bg.b, bg.a)
+    parts.bgTex:Hide()
+    parts.bgTop:Show()
+    parts.bgBot:Show()
+    parts.bgMid:Show()
+    parts.bgTop:SetColorTexture(bg.r, bg.g, bg.b, bg.a)
+    parts.bgBot:SetColorTexture(bg.r, bg.g, bg.b, bg.a)
+    parts.bgMid:SetColorTexture(bg.r, bg.g, bg.b, bg.a)
 
-    bgTop:ClearAllPoints()
-    bgTop:SetPoint("TOPLEFT", frame, "TOPLEFT", r, 0)
-    bgTop:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -r, 0)
-    bgTop:SetHeight(r)
+    parts.bgTop:ClearAllPoints()
+    parts.bgTop:SetPoint("TOPLEFT", targetFrame, "TOPLEFT", r, 0)
+    parts.bgTop:SetPoint("TOPRIGHT", targetFrame, "TOPRIGHT", -r, 0)
+    parts.bgTop:SetHeight(r)
 
-    bgBot:ClearAllPoints()
-    bgBot:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", r, 0)
-    bgBot:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -r, 0)
-    bgBot:SetHeight(r)
+    parts.bgBot:ClearAllPoints()
+    parts.bgBot:SetPoint("BOTTOMLEFT", targetFrame, "BOTTOMLEFT", r, 0)
+    parts.bgBot:SetPoint("BOTTOMRIGHT", targetFrame, "BOTTOMRIGHT", -r, 0)
+    parts.bgBot:SetHeight(r)
 
-    bgMid:ClearAllPoints()
-    bgMid:SetPoint("TOPLEFT", frame, "TOPLEFT", 0, -r)
-    bgMid:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", 0, r)
+    parts.bgMid:ClearAllPoints()
+    parts.bgMid:SetPoint("TOPLEFT", targetFrame, "TOPLEFT", 0, -r)
+    parts.bgMid:SetPoint("BOTTOMRIGHT", targetFrame, "BOTTOMRIGHT", 0, r)
 
-    setTexGroupShown(cornerFills, true)
-    for _, t in pairs(cornerFills) do
+    setTexGroupShown(parts.cornerFills, true)
+    for _, t in pairs(parts.cornerFills) do
       t:SetSize(r, r)
       t:SetVertexColor(bg.r, bg.g, bg.b, bg.a)
     end
   end
 
   if bSize <= 0 then
-    setTexGroupShown(edges, false)
-    setTexGroupShown(cornerBorders, false)
+    setTexGroupShown(parts.edges, false)
+    setTexGroupShown(parts.cornerBorders, false)
     return
   end
 
-  setTexGroupShown(edges, true)
-  for _, t in pairs(edges) do
+  setTexGroupShown(parts.edges, true)
+  for _, t in pairs(parts.edges) do
     t:SetColorTexture(bc.r, bc.g, bc.b, bc.a)
   end
 
   if r <= 0 then
-    setTexGroupShown(cornerBorders, false)
-    edges.top:ClearAllPoints()
-    edges.top:SetPoint("TOPLEFT", frame, "TOPLEFT", 0, 0)
-    edges.top:SetPoint("TOPRIGHT", frame, "TOPRIGHT", 0, 0)
-    edges.top:SetHeight(bSize)
+    setTexGroupShown(parts.cornerBorders, false)
+    parts.edges.top:ClearAllPoints()
+    parts.edges.top:SetPoint("TOPLEFT", targetFrame, "TOPLEFT", 0, 0)
+    parts.edges.top:SetPoint("TOPRIGHT", targetFrame, "TOPRIGHT", 0, 0)
+    parts.edges.top:SetHeight(bSize)
 
-    edges.bottom:ClearAllPoints()
-    edges.bottom:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", 0, 0)
-    edges.bottom:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", 0, 0)
-    edges.bottom:SetHeight(bSize)
+    parts.edges.bottom:ClearAllPoints()
+    parts.edges.bottom:SetPoint("BOTTOMLEFT", targetFrame, "BOTTOMLEFT", 0, 0)
+    parts.edges.bottom:SetPoint("BOTTOMRIGHT", targetFrame, "BOTTOMRIGHT", 0, 0)
+    parts.edges.bottom:SetHeight(bSize)
 
-    edges.left:ClearAllPoints()
-    edges.left:SetPoint("TOPLEFT", frame, "TOPLEFT", 0, -bSize)
-    edges.left:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", 0, bSize)
-    edges.left:SetWidth(bSize)
+    parts.edges.left:ClearAllPoints()
+    parts.edges.left:SetPoint("TOPLEFT", targetFrame, "TOPLEFT", 0, -bSize)
+    parts.edges.left:SetPoint("BOTTOMLEFT", targetFrame, "BOTTOMLEFT", 0, bSize)
+    parts.edges.left:SetWidth(bSize)
 
-    edges.right:ClearAllPoints()
-    edges.right:SetPoint("TOPRIGHT", frame, "TOPRIGHT", 0, -bSize)
-    edges.right:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", 0, bSize)
-    edges.right:SetWidth(bSize)
+    parts.edges.right:ClearAllPoints()
+    parts.edges.right:SetPoint("TOPRIGHT", targetFrame, "TOPRIGHT", 0, -bSize)
+    parts.edges.right:SetPoint("BOTTOMRIGHT", targetFrame, "BOTTOMRIGHT", 0, bSize)
+    parts.edges.right:SetWidth(bSize)
   else
-    setTexGroupShown(cornerBorders, true)
-    for _, t in pairs(cornerBorders) do
+    setTexGroupShown(parts.cornerBorders, true)
+    for _, t in pairs(parts.cornerBorders) do
       t:SetSize(r, r)
       t:SetVertexColor(bc.r, bc.g, bc.b, bc.a)
     end
 
-    edges.top:ClearAllPoints()
-    edges.top:SetPoint("TOPLEFT", frame, "TOPLEFT", r, 0)
-    edges.top:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -r, 0)
-    edges.top:SetHeight(bSize)
+    parts.edges.top:ClearAllPoints()
+    parts.edges.top:SetPoint("TOPLEFT", targetFrame, "TOPLEFT", r, 0)
+    parts.edges.top:SetPoint("TOPRIGHT", targetFrame, "TOPRIGHT", -r, 0)
+    parts.edges.top:SetHeight(bSize)
 
-    edges.bottom:ClearAllPoints()
-    edges.bottom:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", r, 0)
-    edges.bottom:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -r, 0)
-    edges.bottom:SetHeight(bSize)
+    parts.edges.bottom:ClearAllPoints()
+    parts.edges.bottom:SetPoint("BOTTOMLEFT", targetFrame, "BOTTOMLEFT", r, 0)
+    parts.edges.bottom:SetPoint("BOTTOMRIGHT", targetFrame, "BOTTOMRIGHT", -r, 0)
+    parts.edges.bottom:SetHeight(bSize)
 
-    edges.left:ClearAllPoints()
-    edges.left:SetPoint("TOPLEFT", frame, "TOPLEFT", 0, -r)
-    edges.left:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", 0, r)
-    edges.left:SetWidth(bSize)
+    parts.edges.left:ClearAllPoints()
+    parts.edges.left:SetPoint("TOPLEFT", targetFrame, "TOPLEFT", 0, -r)
+    parts.edges.left:SetPoint("BOTTOMLEFT", targetFrame, "BOTTOMLEFT", 0, r)
+    parts.edges.left:SetWidth(bSize)
 
-    edges.right:ClearAllPoints()
-    edges.right:SetPoint("TOPRIGHT", frame, "TOPRIGHT", 0, -r)
-    edges.right:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", 0, r)
-    edges.right:SetWidth(bSize)
+    parts.edges.right:ClearAllPoints()
+    parts.edges.right:SetPoint("TOPRIGHT", targetFrame, "TOPRIGHT", 0, -r)
+    parts.edges.right:SetPoint("BOTTOMRIGHT", targetFrame, "BOTTOMRIGHT", 0, r)
+    parts.edges.right:SetWidth(bSize)
   end
 end
 
-local function updateOneMsgGlow(g, active, r, gCol, b, a)
-  if not g then return end
-  if active then
-    g.line:SetColorTexture(r, gCol, b, a)
-    if _G.CreateColor and g.fade.SetGradient then
-      g.fade:SetColorTexture(1, 1, 1, 1)
-      pcall(g.fade.SetGradient, g.fade, "VERTICAL", _G.CreateColor(r, gCol, b, a * 0.45), _G.CreateColor(r, gCol, b, 0))
-    else
-      g.fade:SetColorTexture(r, gCol, b, a * 0.22)
-    end
-    g:Show()
-    if g.ag and not g.ag:IsPlaying() then
-      g.ag:Play()
-    end
+function NS.ApplySkin()
+  if not frame or not mainParts or not NS.db then return end
+  NS.ApplyStyleToParts(frame, mainParts, NS.db)
+end
+
+local function getFadeSmoothDurations()
+  local mode = NS.db and NS.db.fadeSmoothness or "smooth"
+  if mode == "fast" then
+    return 0.15, 0.25, 0.65
+  elseif mode == "ultra" then
+    return 0.55, 0.85, 1.35
+  end
+  return 0.30, 0.50, 0.95
+end
+
+local function setAlertEdgesColor(edgeTbl, r, gCol, b, a)
+  if not edgeTbl then return end
+  for _, t in pairs(edgeTbl) do
+    t:SetColorTexture(r, gCol, b, a)
+  end
+end
+
+local function setAlertEdgesShown(edgeTbl, shown)
+  if not edgeTbl then return end
+  for _, t in pairs(edgeTbl) do
+    t:SetShown(shown)
+  end
+end
+
+local function setAlertInnerGradient(edgeTbl, r, gCol, b, a)
+  if not edgeTbl then return end
+  if _G.CreateColor and edgeTbl.top.SetGradient then
+    local cOn = _G.CreateColor(r, gCol, b, a)
+    local cOff = _G.CreateColor(r, gCol, b, 0)
+    edgeTbl.top:SetColorTexture(1, 1, 1, 1)
+    edgeTbl.bottom:SetColorTexture(1, 1, 1, 1)
+    edgeTbl.left:SetColorTexture(1, 1, 1, 1)
+    edgeTbl.right:SetColorTexture(1, 1, 1, 1)
+    pcall(edgeTbl.top.SetGradient, edgeTbl.top, "VERTICAL", cOff, cOn)
+    pcall(edgeTbl.bottom.SetGradient, edgeTbl.bottom, "VERTICAL", cOn, cOff)
+    pcall(edgeTbl.left.SetGradient, edgeTbl.left, "HORIZONTAL", cOn, cOff)
+    pcall(edgeTbl.right.SetGradient, edgeTbl.right, "HORIZONTAL", cOff, cOn)
   else
+    setAlertEdgesColor(edgeTbl, r, gCol, b, a * 0.45)
+  end
+end
+
+local function stopIridescent(g)
+  if g and g:GetScript("OnUpdate") then
+    g:SetScript("OnUpdate", nil)
+  end
+end
+
+local function updateOneMsgGlow(g, active, r, gCol, b, a, styleOverride, opacityOverride)
+  if not g then return end
+  if not active then
+    stopIridescent(g)
     if g.ag and g.ag:IsPlaying() then
       g.ag:Stop()
     end
     g:Hide()
+    return
   end
+
+  local db = NS.db
+  local style = styleOverride or (db and db.msgGlowStyle) or "bottom"
+  local op = math.max(0.10, math.min(1.0, tonumber(opacityOverride or (db and db.msgGlowOpacity)) or 0.65))
+  local effA = a * op
+  local _, _, animDur = getFadeSmoothDurations()
+  if g.anim and g.anim.SetDuration then
+    g.anim:SetDuration(animDur)
+  end
+
+  g.line:Hide()
+  g.fade:Hide()
+  if g.fade.SetBlendMode then g.fade:SetBlendMode("BLEND") end
+  setAlertEdgesShown(g.borderEdges, false)
+  setAlertEdgesShown(g.innerEdges, false)
+  stopIridescent(g)
+
+  if style == "inner" then
+    setAlertEdgesShown(g.innerEdges, true)
+    setAlertInnerGradient(g.innerEdges, r, gCol, b, effA * 0.55)
+  elseif style == "iridescent" then
+    g.fade:ClearAllPoints()
+    g.fade:SetAllPoints(g)
+    g.fade:Show()
+    local elapsed = 0
+    local function paintIridescent(phase)
+      local r1 = 0.45 + 0.40 * math.sin(phase)
+      local g1 = 0.60 + 0.30 * math.sin(phase + 2.09)
+      local b1 = 0.70 + 0.25 * math.sin(phase + 4.18)
+      local r2 = 0.45 + 0.40 * math.sin(phase + 1.57)
+      local g2 = 0.60 + 0.30 * math.sin(phase + 3.66)
+      local b2 = 0.70 + 0.25 * math.sin(phase + 5.75)
+      if _G.CreateColor and g.fade.SetGradient then
+        g.fade:SetColorTexture(1, 1, 1, 1)
+        pcall(g.fade.SetGradient, g.fade, "HORIZONTAL",
+          _G.CreateColor(r1, g1, b1, effA * 0.32),
+          _G.CreateColor(r2, g2, b2, effA * 0.32))
+      else
+        g.fade:SetColorTexture(r1, g1, b1, effA * 0.26)
+      end
+    end
+    paintIridescent(0)
+    g:SetScript("OnUpdate", function(_, dt)
+      elapsed = elapsed + dt
+      if elapsed < 0.05 then return end
+      elapsed = 0
+      local t = (_G.GetTime and _G.GetTime() or 0) * 1.4
+      paintIridescent(t)
+    end)
+  elseif style == "border" then
+    setAlertEdgesShown(g.borderEdges, true)
+    setAlertEdgesColor(g.borderEdges, r, gCol, b, effA * 0.85)
+  elseif style == "breath" then
+    g.fade:ClearAllPoints()
+    g.fade:SetAllPoints(g)
+    if g.fade.SetBlendMode then g.fade:SetBlendMode("ADD") end
+    g.fade:Show()
+    if _G.CreateColor and g.fade.SetGradient then
+      local cTop = _G.CreateColor(r, gCol, b, effA * 0.20)
+      local cMid = _G.CreateColor(r, gCol, b, effA * 0.42)
+      g.fade:SetColorTexture(1, 1, 1, 1)
+      pcall(g.fade.SetGradient, g.fade, "VERTICAL", cMid, cTop)
+    else
+      g.fade:SetColorTexture(r, gCol, b, effA * 0.36)
+    end
+  else
+    -- Default: "bottom"
+    g.line:Show()
+    g.fade:Show()
+    g.fade:ClearAllPoints()
+    g.fade:SetPoint("BOTTOMLEFT", g.line, "TOPLEFT", 0, 0)
+    g.fade:SetPoint("BOTTOMRIGHT", g.line, "TOPRIGHT", 0, 0)
+    g.fade:SetHeight(6)
+    g.line:SetColorTexture(r, gCol, b, effA)
+    if _G.CreateColor and g.fade.SetGradient then
+      g.fade:SetColorTexture(1, 1, 1, 1)
+      pcall(g.fade.SetGradient, g.fade, "VERTICAL", _G.CreateColor(r, gCol, b, effA * 0.45), _G.CreateColor(r, gCol, b, 0))
+    else
+      g.fade:SetColorTexture(r, gCol, b, effA * 0.22)
+    end
+  end
+
+  g:Show()
+  if g.ag and not g.ag:IsPlaying() then
+    g.ag:Play()
+  end
+end
+
+function NS.UpdateMsgGlowGroup(g, active, r, gCol, b, a, styleOverride, opacityOverride)
+  updateOneMsgGlow(g, active, r, gCol, b, a, styleOverride, opacityOverride)
+end
+
+function NS.ResolveMsgGlowColor(db, styleOverride)
+  local mc = (db and db.msgGlowColor) or NS.DEFAULTS.msgGlowColor
+  local r, gCol, b, a = mc.r or 1.0, mc.g or 0.60, mc.b or 0.0, mc.a or 0.90
+  local style = styleOverride or (db and db.frameStyle)
+  local custom = style and NS.CUSTOM_STYLES[style]
+  if custom and type(custom.accentFn) == "function" then
+    local ok, ar, ag, ab, aa = pcall(custom.accentFn)
+    if ok and ar and ag and ab then
+      r, gCol, b, a = ar, ag, ab, aa or a
+    end
+  end
+  return r, gCol, b, a
 end
 
 local function hasActiveGuildMsg()
@@ -521,16 +768,7 @@ end
 local function applyMsgGlow()
   local db = NS.db
   local enabled = not db or db.msgGlowEnabled ~= false
-  local mc = (db and db.msgGlowColor) or NS.DEFAULTS.msgGlowColor
-  local r, gCol, b, a = mc.r or 1.0, mc.g or 0.60, mc.b or 0.0, mc.a or 0.90
-  local style = db and db.frameStyle
-  local custom = style and NS.CUSTOM_STYLES[style]
-  if custom and type(custom.accentFn) == "function" then
-    local ok, ar, ag, ab, aa = pcall(custom.accentFn)
-    if ok and ar and ag and ab then
-      r, gCol, b, a = ar, ag, ab, aa or a
-    end
-  end
+  local r, gCol, b, a = NS.ResolveMsgGlowColor(db)
   local previewing = msgGlowPreviewUntil > (_G.GetTime and _G.GetTime() or 0)
   local showGuild, showFriends = getDisplayFlags()
   local gActive = hasActiveGuildMsg()
@@ -618,8 +856,9 @@ function NS.ApplyAlpha(immediate)
     frame:SetAlpha(target)
     return
   end
+  local inDur, outDur = getFadeSmoothDurations()
   local elapsed = 0
-  local dur = (target > startA) and 0.18 or 0.35
+  local dur = (target > startA) and inDur or outDur
   frame:SetScript("OnUpdate", function(self, dt)
     elapsed = elapsed + dt
     local p = math.min(1, elapsed / dur)
@@ -814,21 +1053,21 @@ local function applyGuildPresence()
   if guildMsgGlow then
     guildMsgGlow:ClearAllPoints()
     if both then
-      guildMsgGlow:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", 2, 1)
-      guildMsgGlow:SetPoint("BOTTOMRIGHT", frame, "BOTTOM", -1, 1)
+      guildMsgGlow:SetPoint("TOPLEFT", frame, "TOPLEFT", 2, -2)
+      guildMsgGlow:SetPoint("BOTTOMRIGHT", frame, "BOTTOM", -1, 2)
     else
-      guildMsgGlow:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", 2, 1)
-      guildMsgGlow:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -2, 1)
+      guildMsgGlow:SetPoint("TOPLEFT", frame, "TOPLEFT", 2, -2)
+      guildMsgGlow:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -2, 2)
     end
   end
   if friendsMsgGlow then
     friendsMsgGlow:ClearAllPoints()
     if both then
-      friendsMsgGlow:SetPoint("BOTTOMLEFT", frame, "BOTTOM", 1, 1)
-      friendsMsgGlow:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -2, 1)
+      friendsMsgGlow:SetPoint("TOPLEFT", frame, "TOP", 1, -2)
+      friendsMsgGlow:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -2, 2)
     else
-      friendsMsgGlow:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", 2, 1)
-      friendsMsgGlow:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -2, 1)
+      friendsMsgGlow:SetPoint("TOPLEFT", frame, "TOPLEFT", 2, -2)
+      friendsMsgGlow:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -2, 2)
     end
   end
   if btnGuild and btnFriends then
@@ -1116,90 +1355,90 @@ local function buildClickButtons()
   applyGuildPresence()
 end
 
+function NS.CreateMsgGlowGroup(parent, anchorPointFn)
+  local g = CreateFrame("Frame", nil, parent)
+  g:SetFrameLevel(parent:GetFrameLevel() + 2)
+  if type(anchorPointFn) == "function" then
+    anchorPointFn(g, parent)
+  else
+    g:SetPoint("TOPLEFT", parent, "TOPLEFT", 2, -2)
+    g:SetPoint("BOTTOMRIGHT", parent, "BOTTOMRIGHT", -2, 2)
+  end
+
+  local line = makePixelTex(g, "ARTWORK", 1, WHITE8X8)
+  line:SetPoint("BOTTOMLEFT", g, "BOTTOMLEFT", 0, 0)
+  line:SetPoint("BOTTOMRIGHT", g, "BOTTOMRIGHT", 0, 0)
+  line:SetHeight(pxSize(2))
+
+  local fade = makePixelTex(g, "ARTWORK", 0, WHITE8X8)
+  fade:SetPoint("BOTTOMLEFT", line, "TOPLEFT", 0, 0)
+  fade:SetPoint("BOTTOMRIGHT", line, "TOPRIGHT", 0, 0)
+  fade:SetHeight(6)
+
+  local bEdge = pxSize(1)
+  local borderEdges = {
+    top = makePixelTex(g, "ARTWORK", 1, WHITE8X8),
+    bottom = makePixelTex(g, "ARTWORK", 1, WHITE8X8),
+    left = makePixelTex(g, "ARTWORK", 1, WHITE8X8),
+    right = makePixelTex(g, "ARTWORK", 1, WHITE8X8),
+  }
+  borderEdges.top:SetPoint("TOPLEFT", g, "TOPLEFT", 0, 0)
+  borderEdges.top:SetPoint("TOPRIGHT", g, "TOPRIGHT", 0, 0)
+  borderEdges.top:SetHeight(bEdge)
+  borderEdges.bottom:SetPoint("BOTTOMLEFT", g, "BOTTOMLEFT", 0, 0)
+  borderEdges.bottom:SetPoint("BOTTOMRIGHT", g, "BOTTOMRIGHT", 0, 0)
+  borderEdges.bottom:SetHeight(bEdge)
+  borderEdges.left:SetPoint("TOPLEFT", g, "TOPLEFT", 0, -bEdge)
+  borderEdges.left:SetPoint("BOTTOMLEFT", g, "BOTTOMLEFT", 0, bEdge)
+  borderEdges.left:SetWidth(bEdge)
+  borderEdges.right:SetPoint("TOPRIGHT", g, "TOPRIGHT", 0, -bEdge)
+  borderEdges.right:SetPoint("BOTTOMRIGHT", g, "BOTTOMRIGHT", 0, bEdge)
+  borderEdges.right:SetWidth(bEdge)
+
+  local iDepth = 5
+  local innerEdges = {
+    top = makePixelTex(g, "ARTWORK", 0, WHITE8X8),
+    bottom = makePixelTex(g, "ARTWORK", 0, WHITE8X8),
+    left = makePixelTex(g, "ARTWORK", 0, WHITE8X8),
+    right = makePixelTex(g, "ARTWORK", 0, WHITE8X8),
+  }
+  innerEdges.top:SetPoint("TOPLEFT", g, "TOPLEFT", 0, 0)
+  innerEdges.top:SetPoint("TOPRIGHT", g, "TOPRIGHT", 0, 0)
+  innerEdges.top:SetHeight(iDepth)
+  innerEdges.bottom:SetPoint("BOTTOMLEFT", g, "BOTTOMLEFT", 0, 0)
+  innerEdges.bottom:SetPoint("BOTTOMRIGHT", g, "BOTTOMRIGHT", 0, 0)
+  innerEdges.bottom:SetHeight(iDepth)
+  innerEdges.left:SetPoint("TOPLEFT", g, "TOPLEFT", 0, 0)
+  innerEdges.left:SetPoint("BOTTOMLEFT", g, "BOTTOMLEFT", 0, 0)
+  innerEdges.left:SetWidth(iDepth)
+  innerEdges.right:SetPoint("TOPRIGHT", g, "TOPRIGHT", 0, 0)
+  innerEdges.right:SetPoint("BOTTOMRIGHT", g, "BOTTOMRIGHT", 0, 0)
+  innerEdges.right:SetWidth(iDepth)
+
+  local ag = g:CreateAnimationGroup()
+  ag:SetLooping("BOUNCE")
+  local anim = ag:CreateAnimation("Alpha")
+  anim:SetFromAlpha(0.20)
+  anim:SetToAlpha(1.0)
+  anim:SetDuration(0.95)
+  anim:SetSmoothing("IN_OUT")
+
+  g.line = line
+  g.fade = fade
+  g.borderEdges = borderEdges
+  g.innerEdges = innerEdges
+  g.ag = ag
+  g.anim = anim
+  g:Hide()
+  return g
+end
+
 local function buildFrame()
   if frame then return end
   frame = CreateFrame("Frame", "GAFStatusFrame", UIParent, "BackdropTemplate")
   frame:SetFrameStrata("LOW")
   frame:SetMovable(true)
   frame:SetClampedToScreen(true)
-
-  glowFrame = CreateFrame("Frame", nil, frame)
-  glowFrame:SetFrameStrata("LOW")
-  glowFrame:SetFrameLevel(math.max(0, frame:GetFrameLevel() - 1))
-  glowFrame:SetAllPoints(frame)
-
-  local function makeGlowCorner(texPath, x1, x2, y1, y2)
-    local t = makePixelTex(glowFrame, "BACKGROUND", -8, texPath)
-    t:SetTexCoord(x1, x2, y1, y2)
-    return t
-  end
-
-  glowRings = {}
-  for i = 1, 2 do
-    glowRings[i] = {
-      edges = {
-        top = makePixelTex(glowFrame, "BACKGROUND", -8, WHITE8X8),
-        bottom = makePixelTex(glowFrame, "BACKGROUND", -8, WHITE8X8),
-        left = makePixelTex(glowFrame, "BACKGROUND", -8, WHITE8X8),
-        right = makePixelTex(glowFrame, "BACKGROUND", -8, WHITE8X8),
-      },
-      corners = {
-        tl = makeGlowCorner(CORNER_BORDER_TEX, 0, 1, 0, 1),
-        tr = makeGlowCorner(CORNER_BORDER_TEX, 1, 0, 0, 1),
-        bl = makeGlowCorner(CORNER_BORDER_TEX, 0, 1, 1, 0),
-        br = makeGlowCorner(CORNER_BORDER_TEX, 1, 0, 1, 0),
-      },
-    }
-  end
-
-  bgTex = makePixelTex(frame, "BACKGROUND", -8, WHITE8X8)
-  bgTex:SetAllPoints()
-
-  bgTop = makePixelTex(frame, "BACKGROUND", -8, WHITE8X8)
-  bgBot = makePixelTex(frame, "BACKGROUND", -8, WHITE8X8)
-  bgMid = makePixelTex(frame, "BACKGROUND", -8, WHITE8X8)
-
-  innerGlowEdges = {
-    top = makePixelTex(frame, "ARTWORK", 0, WHITE8X8),
-    bottom = makePixelTex(frame, "ARTWORK", 0, WHITE8X8),
-    left = makePixelTex(frame, "ARTWORK", 0, WHITE8X8),
-    right = makePixelTex(frame, "ARTWORK", 0, WHITE8X8),
-  }
-  setTexGroupShown(innerGlowEdges, false)
-
-  local function makeCorner(texPath, point, x1, x2, y1, y2, layer, sub)
-    local t = makePixelTex(frame, layer, sub, texPath)
-    t:SetPoint(point, frame, point, 0, 0)
-    t:SetTexCoord(x1, x2, y1, y2)
-    return t
-  end
-
-  cornerFills = {
-    tl = makeCorner(CORNER_FILL_TEX, "TOPLEFT", 0, 1, 0, 1, "BACKGROUND", -8),
-    tr = makeCorner(CORNER_FILL_TEX, "TOPRIGHT", 1, 0, 0, 1, "BACKGROUND", -8),
-    bl = makeCorner(CORNER_FILL_TEX, "BOTTOMLEFT", 0, 1, 1, 0, "BACKGROUND", -8),
-    br = makeCorner(CORNER_FILL_TEX, "BOTTOMRIGHT", 1, 0, 1, 0, "BACKGROUND", -8),
-  }
-
-  cornerBorders = {
-    tl = makeCorner(CORNER_BORDER_TEX, "TOPLEFT", 0, 1, 0, 1, "BORDER", 0),
-    tr = makeCorner(CORNER_BORDER_TEX, "TOPRIGHT", 1, 0, 0, 1, "BORDER", 0),
-    bl = makeCorner(CORNER_BORDER_TEX, "BOTTOMLEFT", 0, 1, 1, 0, "BORDER", 0),
-    br = makeCorner(CORNER_BORDER_TEX, "BOTTOMRIGHT", 1, 0, 1, 0, "BORDER", 0),
-  }
-
-  edges = {
-    top = makePixelTex(frame, "BORDER", 0, WHITE8X8),
-    bottom = makePixelTex(frame, "BORDER", 0, WHITE8X8),
-    left = makePixelTex(frame, "BORDER", 0, WHITE8X8),
-    right = makePixelTex(frame, "BORDER", 0, WHITE8X8),
-  }
-
-  centerSep = makePixelTex(frame, "ARTWORK", 1, WHITE8X8)
-
-  btnSheen = makePixelTex(frame, "BACKGROUND", -4, WHITE8X8)
-  btnInnerTop = makePixelTex(frame, "ARTWORK", 0, WHITE8X8)
-  btnInnerBot = makePixelTex(frame, "ARTWORK", 0, WHITE8X8)
 
   gl = frame:CreateFontString(nil, "OVERLAY")
   gl:SetPoint("TOPLEFT", frame, "TOPLEFT", 2, 0)
@@ -1215,45 +1454,26 @@ local function buildFrame()
   fr:SetJustifyV("MIDDLE")
   fr:SetWordWrap(false)
 
-  local function makeBottomGlow(side)
-    local g = CreateFrame("Frame", nil, frame)
-    g:SetFrameLevel(frame:GetFrameLevel() + 2)
-    if side == "LEFT" then
-      g:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", 2, 1)
-      g:SetPoint("BOTTOMRIGHT", frame, "BOTTOM", -1, 1)
-    else
-      g:SetPoint("BOTTOMLEFT", frame, "BOTTOM", 1, 1)
-      g:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -2, 1)
-    end
-    g:SetHeight(8)
+  mainParts = NS.CreateSkinParts(frame, {
+    withDivider = true,
+    guildText = gl,
+    friendsText = fr,
+  })
 
-    local line = makePixelTex(g, "ARTWORK", 1, WHITE8X8)
-    line:SetPoint("BOTTOMLEFT", g, "BOTTOMLEFT", 0, 0)
-    line:SetPoint("BOTTOMRIGHT", g, "BOTTOMRIGHT", 0, 0)
-    line:SetHeight(pxSize(2))
-
-    local fade = makePixelTex(g, "ARTWORK", 0, WHITE8X8)
-    fade:SetPoint("BOTTOMLEFT", line, "TOPLEFT", 0, 0)
-    fade:SetPoint("BOTTOMRIGHT", line, "TOPRIGHT", 0, 0)
-    fade:SetPoint("TOP", g, "TOP", 0, 0)
-
-    local ag = g:CreateAnimationGroup()
-    ag:SetLooping("BOUNCE")
-    local anim = ag:CreateAnimation("Alpha")
-    anim:SetFromAlpha(0.25)
-    anim:SetToAlpha(1.0)
-    anim:SetDuration(0.85)
-    anim:SetSmoothing("IN_OUT")
-
-    g.line = line
-    g.fade = fade
-    g.ag = ag
-    g:Hide()
-    return g
+  local function makeHalfGlow(side)
+    return NS.CreateMsgGlowGroup(frame, function(g, p)
+      if side == "LEFT" then
+        g:SetPoint("TOPLEFT", p, "TOPLEFT", 2, -2)
+        g:SetPoint("BOTTOMRIGHT", p, "BOTTOM", -1, 2)
+      else
+        g:SetPoint("TOPLEFT", p, "TOP", 1, -2)
+        g:SetPoint("BOTTOMRIGHT", p, "BOTTOMRIGHT", -2, 2)
+      end
+    end)
   end
 
-  guildMsgGlow = makeBottomGlow("LEFT")
-  friendsMsgGlow = makeBottomGlow("RIGHT")
+  guildMsgGlow = makeHalfGlow("LEFT")
+  friendsMsgGlow = makeHalfGlow("RIGHT")
 
   NS.ApplyVisibility()
   NS.ApplyLayout()
@@ -1292,8 +1512,8 @@ end
 function NS.GetAPIFrame()
   return {
     frame = frame,
-    bg = bgTex,
-    edges = edges,
+    bg = mainParts and mainParts.bgTex or nil,
+    edges = mainParts and mainParts.edges or nil,
     guildText = gl,
     friendsText = fr,
   }
@@ -1366,10 +1586,62 @@ ev:RegisterEvent("CHAT_MSG_GUILD")
 ev:RegisterEvent("CHAT_MSG_OFFICER")
 ev:RegisterEvent("CHAT_MSG_WHISPER")
 ev:RegisterEvent("CHAT_MSG_BN_WHISPER")
+ev:RegisterEvent("CHAT_MSG_WHISPER_INFORM")
+ev:RegisterEvent("CHAT_MSG_BN_WHISPER_INFORM")
 
-local function isChatTypeViewed(msgType)
-  local cf = _G.SELECTED_CHAT_FRAME or _G.ChatFrame1
-  if not cf or (cf.IsShown and not cf:IsShown()) then return false end
+local lastSentGuildAt = 0
+local lastSentFriendAt = {}
+local lastSoundAt = 0
+
+local function recordSentFriend(sender, guid)
+  local now = _G.GetTime and _G.GetTime() or 0
+  if guid and not (_G.issecretvalue and _G.issecretvalue(guid)) then
+    lastSentFriendAt[tostring(guid)] = now
+  end
+  if sender and not (_G.issecretvalue and _G.issecretvalue(sender)) then
+    local s = tostring(sender):lower()
+    if s ~= "" then
+      lastSentFriendAt[s] = now
+    end
+  end
+end
+
+local function isFriendInSendCooldown(sender, guid)
+  local cd = tonumber(NS.db and NS.db.postSendCooldownSec) or 0
+  if cd <= 0 then return false end
+  local now = _G.GetTime and _G.GetTime() or 0
+  if guid and not (_G.issecretvalue and _G.issecretvalue(guid)) then
+    local t = lastSentFriendAt[tostring(guid)]
+    if t and (now - t) < cd then return true end
+  end
+  if sender and not (_G.issecretvalue and _G.issecretvalue(sender)) then
+    local s = tostring(sender):lower()
+    local t = lastSentFriendAt[s]
+    if t and (now - t) < cd then return true end
+  end
+  return false
+end
+
+local function isGuildInSendCooldown()
+  local cd = tonumber(NS.db and NS.db.postSendCooldownSec) or 0
+  if cd <= 0 then return false end
+  local now = _G.GetTime and _G.GetTime() or 0
+  return (now - lastSentGuildAt) < cd
+end
+
+local function maybePlayAlertSound(channel)
+  if not NS.db or NS.db.soundEnabled == false then return end
+  local target = NS.db.soundTarget or "both"
+  if target ~= "both" and target ~= channel then return end
+  local now = _G.GetTime and _G.GetTime() or 0
+  if (now - lastSoundAt) < 0.45 then return end
+  lastSoundAt = now
+  if NS.PlayNotificationSound then
+    NS.PlayNotificationSound()
+  end
+end
+
+local function frameHasMessageType(cf, msgType)
   if type(cf.messageTypeList) == "table" then
     for _, mt in ipairs(cf.messageTypeList) do
       if mt == msgType then return true end
@@ -1384,6 +1656,25 @@ local function isChatTypeViewed(msgType)
     end
   end
   return false
+end
+
+local function isChatTypeViewed(msgType)
+  if not NS.db or NS.db.checkAllChatFrames ~= false then
+    local num = _G.NUM_CHAT_WINDOWS or 10
+    for i = 1, num do
+      local cf = _G["ChatFrame" .. i]
+      if cf and cf.IsVisible and cf:IsVisible() then
+        local alpha = (cf.GetEffectiveAlpha and cf:GetEffectiveAlpha()) or 1
+        if alpha > 0.05 and frameHasMessageType(cf, msgType) then
+          return true
+        end
+      end
+    end
+    return false
+  end
+  local cf = _G.SELECTED_CHAT_FRAME or _G.ChatFrame1
+  if not cf or (cf.IsShown and not cf:IsShown()) then return false end
+  return frameHasMessageType(cf, msgType)
 end
 
 local function syncUnreadWithActiveTab()
@@ -1462,6 +1753,24 @@ local function installChatTabHooks()
     if _G.FCF_SelectDockFrame then
       _G.hooksecurefunc("FCF_SelectDockFrame", function() C_Timer.After(0, syncUnreadWithActiveTab) end)
     end
+    if _G.FCF_DockFrame then
+      _G.hooksecurefunc("FCF_DockFrame", function() C_Timer.After(0, syncUnreadWithActiveTab) end)
+    end
+    if _G.FCF_UnDockFrame then
+      _G.hooksecurefunc("FCF_UnDockFrame", function() C_Timer.After(0, syncUnreadWithActiveTab) end)
+    end
+    if _G.FCF_Close then
+      _G.hooksecurefunc("FCF_Close", function() C_Timer.After(0, syncUnreadWithActiveTab) end)
+    end
+    if _G.SetCurrentChatFrame then
+      _G.hooksecurefunc("SetCurrentChatFrame", function() C_Timer.After(0, syncUnreadWithActiveTab) end)
+    end
+    if _G.ChatFrame_AddMessageGroup then
+      _G.hooksecurefunc("ChatFrame_AddMessageGroup", function() C_Timer.After(0, syncUnreadWithActiveTab) end)
+    end
+    if _G.ChatFrame_RemoveMessageGroup then
+      _G.hooksecurefunc("ChatFrame_RemoveMessageGroup", function() C_Timer.After(0, syncUnreadWithActiveTab) end)
+    end
     if _G.ChatEdit_OnEditFocusGained then
       _G.hooksecurefunc("ChatEdit_OnEditFocusGained", function(editBox)
         onGuildChatFocus(editBox)
@@ -1489,20 +1798,26 @@ local function installChatTabHooks()
       _G.hooksecurefunc("ToggleFriendsFrame", clearFriendsCount)
     end
     if _G.C_ChatInfo and _G.C_ChatInfo.SendChatMessage then
-      _G.hooksecurefunc(_G.C_ChatInfo, "SendChatMessage", function(_, chatType)
+      _G.hooksecurefunc(_G.C_ChatInfo, "SendChatMessage", function(_, chatType, _, target)
         if type(chatType) == "string" then
           local ct = chatType:upper()
           if ct == "GUILD" or ct == "OFFICER" then
+            lastSentGuildAt = _G.GetTime and _G.GetTime() or 0
             clearGuildCount()
+          elseif ct == "WHISPER" and target then
+            recordSentFriend(target, nil)
           end
         end
       end)
     elseif _G.SendChatMessage then
-      _G.hooksecurefunc("SendChatMessage", function(_, chatType)
+      _G.hooksecurefunc("SendChatMessage", function(_, chatType, _, target)
         if type(chatType) == "string" then
           local ct = chatType:upper()
           if ct == "GUILD" or ct == "OFFICER" then
+            lastSentGuildAt = _G.GetTime and _G.GetTime() or 0
             clearGuildCount()
+          elseif ct == "WHISPER" and target then
+            recordSentFriend(target, nil)
           end
         end
       end)
@@ -1554,6 +1869,7 @@ ev:SetScript("OnEvent", function(_, event, arg1, arg2, _, _, _, _, _, _, _, _, _
   elseif event == "CHAT_MSG_GUILD" or event == "CHAT_MSG_OFFICER" then
     local guildMode = NS.db and NS.db.guildMsgMode or "both"
     if isSelfMessage(arg2, arg12) then
+      lastSentGuildAt = _G.GetTime and _G.GetTime() or 0
       if (NS.unreadGuild or 0) > 0 or (NS.sinceSentGuild or 0) > 0 or NS.specialGuild then
         NS.unreadGuild = 0
         NS.sinceSentGuild = 0
@@ -1561,7 +1877,7 @@ ev:SetScript("OnEvent", function(_, event, arg1, arg2, _, _, _, _, _, _, _, _, _
         NS.specialGuildName = nil
         queueTextUpdate()
       end
-    else
+    elseif not isGuildInSendCooldown() then
       local isSpecial = checkLongAbsent(true, arg2, arg12, NS.L.GUILD)
       local viewed = isChatTypeViewed("GUILD") or isChatTypeViewed("OFFICER")
       local counted = shouldCountSender("guild", arg2, arg12) or isSpecial
@@ -1575,17 +1891,23 @@ ev:SetScript("OnEvent", function(_, event, arg1, arg2, _, _, _, _, _, _, _, _, _
           NS.sinceSentGuild = (NS.sinceSentGuild or 0) + 1
           changed = true
         end
-        if changed then queueTextUpdate() end
+        if changed then
+          maybePlayAlertSound("guild")
+          queueTextUpdate()
+        end
       elseif isSpecial then
         queueTextUpdate()
       end
     end
+  elseif event == "CHAT_MSG_WHISPER_INFORM" or event == "CHAT_MSG_BN_WHISPER_INFORM" then
+    recordSentFriend(arg2, arg12)
   elseif event == "CHAT_MSG_WHISPER" or event == "CHAT_MSG_BN_WHISPER" then
-    if not isSelfMessage(arg2, arg12) then
+    if not isSelfMessage(arg2, arg12) and not isFriendInSendCooldown(arg2, arg12) then
       local isSpecial = checkLongAbsent(false, arg2, arg12, NS.L.FRIENDS)
       if not (isChatTypeViewed("WHISPER") or isChatTypeViewed("BN_WHISPER")) then
         if shouldCountSender("friends", arg2, arg12) or isSpecial then
           NS.unreadFriends = NS.unreadFriends + 1
+          maybePlayAlertSound("friends")
           queueTextUpdate()
         end
       end

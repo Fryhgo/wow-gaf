@@ -1,5 +1,21 @@
 # Changelog
 
+## v1.1.5
+- Extracted shared skinning and notification-glow helpers in `Core.lua` (`NS.CreateSkinParts`, `NS.ApplyStyleToParts`, `NS.CreateMsgGlowGroup`, `NS.UpdateMsgGlowGroup`, `NS.ResolveMsgGlowColor`).
+- Added dev-only `/gaf demosc` visual matrix and `/gaf demosc capture` automated screenshot sequencer (`DevDemo.lua`), gated behind `NS.DEV_DEMO_ENABLED = false` and `--@do-not-package@` / `#@do-not-package@` packager directives.
+- Added `export_demosc_png.ps1` to crop captured variants into `docs/screenshots/demo/` and added a pre-deploy `NS.DEV_DEMO_ENABLED = false` guard in `test_deploy_sandbox.ps1`.
+
+## v1.1.1
+- Upgraded `/gaf` Options sub-tabs in `OptionsPanel.lua` from push buttons to native Blizzard folder tabs (`UI-OptionsFrame-ActiveTab` / `UI-OptionsFrame-InActiveTab`) inside a bordered `BackdropTemplate` container (matching `GatherMate2` / `AceGUI` tab style).
+- Fixed `Soft Breath` (`Respiration douce`) notification animation in `Core.lua` by resetting `SetGradient` / `SetBlendMode("ADD")` cleanly and tuning its visible breathing range (`20%`–`42%` additive gradient).
+
+## v1.1.0
+- **Tabbed Options Panel (`OptionsPanel.lua`)**: Reorganized `/gaf` into 4 clean sub-tabs (**General**, **Frame & Colors**, **Messages & Tabs**, **Sound**) across all 10 languages.
+- **All Visible Chat Tabs & Floating Windows (`Core.lua`)**: Added `checkAllChatFrames` (default enabled) scanning `ChatFrame1..NUM_CHAT_WINDOWS` and hooking `FCF_Tab_OnClick`, `FCF_DockFrame`, `FCF_UnDockFrame`, `FCF_Close`, `SetCurrentChatFrame`, `ChatFrame_AddMessageGroup`, and `ChatFrame_RemoveMessageGroup` so undocked Whisper/Guild windows suppress unread badges properly.
+- **No-Spam After My Msg (`Core.lua`, `Config.lua`)**: Added configurable `postSendCooldownSec` (`Off`, `5s`–`60s`, default `15s`) tracking outgoing Guild/Officer messages and per-friend whispers (`CHAT_MSG_WHISPER_INFORM` / `CHAT_MSG_BN_WHISPER_INFORM` + `SendChatMessage`).
+- **Subtle Notification Sounds (`Config.lua`, `Core.lua`)**: Added 12 curated in-game `SoundKit` chimes (default `Tell Message`) plus `LibSharedMedia-3.0` `"sound"` support, `Both`/`Guild`/`Friends` target filtering, auto-preview on selection, and a **Test Sound** button.
+- **5 Discreet Notification Animations + Opacity Smooth Filter (`Core.lua`, `Config.lua`)**: Added `Bottom Glow`, `Inner Glow`, `Iridescent Shimmer`, `Border Pulse`, and `Soft Breath` styles alongside `msgGlowOpacity` (`10%`–`100%`) and `fadeSmoothness` (`Fast`, `Smooth`, `Ultra-Smooth`).
+
 ## v1.0.40
 - Added AFK / DND status icons (`StatusIcon-Away`, `StatusIcon-DnD`) and an `issecretvalue(level)` guard to the online guildmate roster in `Tooltip.lua`.
 - Improved Options panel cohesion in `OptionsPanel.lua` & `Core.lua`: closes any open `ColorPickerFrame` on style switch or panel hide, disables skin/border/glow controls consistently for all custom styles (`CUSTOM_STYLES`), restricts `Border Size` to flat/button styles, and syncs visible Options controls from `NS.RefreshAll()`.

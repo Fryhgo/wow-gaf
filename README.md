@@ -13,20 +13,22 @@ A lightweight, standalone, Edit Mode-movable **Guild & Friends** status bar with
   - **Blizzard Default** *(Default)*: Classic Blizzard tooltip/dialog chrome + 1-click **Blizzard Preset**.
   - **Dark Style**: Crisp solid dark background with pixel-snapped `0`–`3` px border, optional rounded corners (`Auto-Scale` or `1`–`16` px), and optional **Inner Glow** vignette.
   - **Dark Button**: Sleek bevelled dark-button surface with subtle sheen and inner highlight/shadow.
-- **Centered Columns, Outer/Inner Glow & Divider**: Centered Guild/Friends labels with a toggleable `1px` vertical column divider, outer **Glow Border**, and optional **Inner Glow** edge vignette.
-- **Blizzard Default & Dark Styles**: Classic **Blizzard Default** out of the box, plus **Dark Style** and **Dark Button** with independent presets, square (`0 px`) or `<= 3 px` auto-scaled rounded corners, outer glow, and optional 4-edge **Inner Glow**.
+- **Centered Columns, Outer/Inner Glow & Divider**: Centered Guild/Friends labels with a toggleable `1px` vertical column divider, square (`0 px`) or `<= 3 px` auto-scaled rounded corners, outer **Glow Border**, and optional 4-edge **Inner Glow** vignette.
 - **Typography**: Any font from `LibSharedMedia-3.0` (`SharedMedia`, `EllesmereUI`, `ElvUI`, `Details`, `DFLUI`), configurable size (`8`–`24` px), outline/border, drop shadow, and custom colors.
 - **Display Mode & Zero-Taint Clicks**: Choose **Both (Guild & Friends)**, **Guild Only**, or **Friends Only** (`SecureActionButtonTemplate`). In **Both** mode, unguilded characters automatically show **Friends** centered across the full bar.
 - **Guild & Whisper Message Counters**:
   - **Both (Red + Orange) *(Default)***, **Unread (Red)**, or **Since My Last Msg (Orange)** with customizable badge colors.
-  - **Seen Filter**: Anti-spam deduplication (`Off`, `1`, `5`, `15`, `30`, `45`, `60` min — default `1 min`) so repeat messages from someone already seen within X minutes don't inflate the count.
+  - **All Visible Chat Tabs**: Automatically checks all visible & undocked floating chat windows (`ChatFrame1..N`) so unread badges never trigger for channels already visible on screen.
+  - **Seen Filter & No-Spam After My Msg**: Anti-spam deduplication (`Off`, `1`–`60` min) plus a configurable post-send cooldown (`Off`, `5s`–`60s`) for guild or individual whispered friends.
   - **Long-Absence Special Warning**: Configurable `30 min` / `1h` / `2h` / `4+` / `8+` / `12+` / `24+` / `48+` hours alert (default `4+ hours`, persisted across sessions) — highlights in cyan (`*`) and prints a localized full-word duration alert (`1 day`, `4 hours`, `35 minutes`).
-  - **Bottom Message Glow**: Smoothly flashing bottom highlight (customizable RGBA, or synced to **EllesmereUI** / **DaylightUI** accent colors) on Guild or Friends whenever message counts are `> 0`.
+  - **5 Discreet Notification Animations & Opacity Smooth Filter**: Choose **Bottom Glow**, **Inner Glow**, **Iridescent Shimmer**, **Border Pulse**, or **Soft Breath** with peak opacity cap (`10%`–`100%`) and **Fade Smooth Filter** (`Fast` / `Smooth` / `Ultra-Smooth`), synced to **EllesmereUI** / **DaylightUI** accent colors when active.
+  - **Subtle SMS-Style Sound Notifications**: 12 curated in-game chimes (plus `LibSharedMedia-3.0` sounds) with `Both` / `Guild Only` / `Friends Only` targeting and instant preview.
   - **Shift + Right-Click** on the frame resets message counters to `0`; **Ctrl + Shift + Click** opens GAF Options.
 - **Save & Recall Settings**: Save a snapshot of your configuration to `SavedVariables\GuildAndFriendsStatusFrame.lua` and recall it anytime in-game or via `/gaf save` / `/gaf recall`.
 - **Smart Transparency & Fade Effects**: Independent **Idle Alpha**, **Hover Alpha**, and **Alert Alpha** (`0%`–`100%`) sliders—keep the bar hidden (`0%`) or dimmed until you hover over it or an update/message alert occurs.
 - **Ultra-Compact Mode (`G` / `F`) & Auto-Size**: **Auto-Size (Font)** (enabled by default) measures your actual rendered text width/height + 1 extra badge character in any language or font size; toggle **Compact (`G / F`)** for single-letter labels or switch off Auto-Size to manually resize down to `60 px`.
 - **Multi-Language Support**: Full localization for `enUS`/`enGB`, `frFR`, `esES`/`esMX`, `deDE`, `ptBR`/`ptPT`, `itIT`, `ruRU`, `koKR`, `zhCN`, and `zhTW`.
+- **4-Tab Native Options Panel**: `/gaf` (or **Ctrl + Shift + Click**) opens a clean 4-tab Blizzard folder-tab interface (**General**, **Frame & Colors**, **Messages & Tabs**, **Sound**) with scrollable layouts across all 10 languages.
 - **Event-Driven & Rich Tooltips**: Updates on roster/friend events without background polling; hover for online & message count breakdown plus an optional **Online Guild Roster** (`None` / `5` / `10` / `20`) with toggleable **Class Colors**, **Player Level**, and **AFK / DND status icons**.
 
 ## Usage
@@ -63,13 +65,13 @@ A lightweight, standalone, Edit Mode-movable **Guild & Friends** status bar with
 | ![Edit Mode](docs/screenshots/edit-mode.png) | ![Options Panel](docs/screenshots/option-panel-1.png) |
 
 ## Companion Plugins (Included in `Plugins/`)
-All 3 companion plugins are bundled in the release package (`Plugins/` &rarr; extracted to `Interface\AddOns\GuildAndFriendsStatusFrame_*`) and only activate when the matching UI or tooltip addon is loaded:
+All 3 companion plugins are bundled in the release package (`Plugins/` → extracted to `Interface\AddOns\GuildAndFriendsStatusFrame_*`) and only activate when the matching UI or tooltip addon is loaded:
 - **[`GuildAndFriendsStatusFrame_EllesmereUI`](Plugins/GuildAndFriendsStatusFrame_EllesmereUI/Plugin.lua)** — Live `EllesmereUI.RegisterSkin` integration (panel color, accent border, UI font, and message glow sync).
 - **[`GuildAndFriendsStatusFrame_DaylightUI`](Plugins/GuildAndFriendsStatusFrame_DaylightUI/Plugin.lua)** — Live `DaylightUI.API` integration (`API.Skin`, `API.Accent`, Palette & message glow sync).
 - **[`GuildAndFriendsStatusFrame_PrettyTooltip`](Plugins/GuildAndFriendsStatusFrame_PrettyTooltip/Plugin.lua)** — PrettyTooltip integration (`PrettyTooltipDB` alpha/scale, dark warm-parchment tooltip & bar style).
 
 ## Using Alongside DFLUI
-If you use `DFLUI`, open `/dfl` &rarr; **Top bar** &rarr; uncheck **"Guild and friends under the map"** to avoid duplicate bars.
+If you use `DFLUI`, open `/dfl` → **Top bar** → uncheck **"Guild and friends under the map"** to avoid duplicate bars.
 
 ## Credits
 - **Original Idea & Inspiration**: **DaForgeLayer**, author of [**DFL UI**](https://www.curseforge.com/wow/addons/dfl-hunter) (`DFLHunterMinimapSocial` widget & zero-taint secure click pattern).

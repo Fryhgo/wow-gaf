@@ -6,6 +6,8 @@ local InCombatLockdown = InCombatLockdown
 local LSM = LibStub and LibStub("LibSharedMedia-3.0", true)
 local LEM = NS.LibEditMode or (LibStub and LibStub("LibEditMode", true))
 
+NS.DEV_DEMO_ENABLED = false -- Toggle true for local dev; MUST be false for GitHub/CurseForge releases
+
 NS.DEFAULTS = {
   dbVersion = 1,
   enabled = true,
@@ -42,8 +44,16 @@ NS.DEFAULTS = {
   guildTooltipLevel = true,
   seenFilterMinutes = 1, -- 0 | 1 | 5 | 15 | 30 | 45 | 60
   longAbsentHours = 4, -- 0 | 0.5 | 1 | 2 | 4 | 8 | 12 | 24 | 48
+  checkAllChatFrames = true,
+  postSendCooldownSec = 15, -- 0 | 5 | 10 | 15 | 30 | 45 | 60
   msgGlowEnabled = true,
+  msgGlowStyle = "bottom", -- "bottom" | "inner" | "iridescent" | "border" | "breath"
+  msgGlowOpacity = 0.65,
+  fadeSmoothness = "smooth", -- "fast" | "smooth" | "ultra"
   msgGlowColor = { r = 1.0, g = 0.60, b = 0.0, a = 0.90 },
+  soundEnabled = true,
+  soundTarget = "both", -- "both" | "guild" | "friends"
+  soundId = "tell",
   unreadColor = { r = 1.0, g = 0.33, b = 0.33 },
   sinceSentColor = { r = 1.0, g = 0.60, b = 0.0 },
   labelColor = { r = 1.0, g = 0.82, b = 0.0 },
@@ -526,6 +536,104 @@ function NS.GetLongAbsentChoices()
   }
 end
 
+function NS.GetPostSendCooldownChoices()
+  local L = NS.L
+  return {
+    { text = L.SEEN_FILTER_OFF, value = 0 },
+    { text = L.COOLDOWN_5S, value = 5 },
+    { text = L.COOLDOWN_10S, value = 10 },
+    { text = L.COOLDOWN_15S, value = 15 },
+    { text = L.COOLDOWN_30S, value = 30 },
+    { text = L.COOLDOWN_45S, value = 45 },
+    { text = L.COOLDOWN_60S, value = 60 },
+  }
+end
+
+function NS.GetMsgGlowStyleChoices()
+  local L = NS.L
+  return {
+    { text = L.GLOW_STYLE_BOTTOM, value = "bottom" },
+    { text = L.GLOW_STYLE_INNER, value = "inner" },
+    { text = L.GLOW_STYLE_IRIDESCENT, value = "iridescent" },
+    { text = L.GLOW_STYLE_BORDER, value = "border" },
+    { text = L.GLOW_STYLE_BREATH, value = "breath" },
+  }
+end
+
+function NS.GetFadeSmoothnessChoices()
+  local L = NS.L
+  return {
+    { text = L.FADE_FAST, value = "fast" },
+    { text = L.FADE_SMOOTH, value = "smooth" },
+    { text = L.FADE_ULTRA, value = "ultra" },
+  }
+end
+
+function NS.GetSoundTargetChoices()
+  local L = NS.L
+  return {
+    { text = L.SOUND_TARGET_BOTH, value = "both" },
+    { text = L.SOUND_TARGET_GUILD, value = "guild" },
+    { text = L.SOUND_TARGET_FRIENDS, value = "friends" },
+  }
+end
+
+NS.SOUND_LIST = {
+  { value = "tell", kit = "TELL_MESSAGE", fallback = 3081, text = "Tell Message (SMS)" },
+  { value = "bnet", kit = "UI_BNET_TOAST", fallback = 18019, text = "BNet Toast" },
+  { value = "ping", kit = "MAP_PING", fallback = 3175, text = "Map Ping" },
+  { value = "tick", kit = "IG_CHAT_SCROLL_UP", fallback = 1115, text = "Chat Tick" },
+  { value = "pop", kit = "IG_MAINMENU_OPTION_CHECKBOX_ON", fallback = 856, text = "Soft Pop" },
+  { value = "quest", kit = "IG_QUEST_LIST_COMPLETE", fallback = 878, text = "Quest Ding" },
+  { value = "ready", kit = "READY_CHECK", fallback = 8960, text = "Ready Check" },
+  { value = "auction", kit = "AUCTION_WINDOW_OPEN", fallback = 5274, text = "Auction Bell" },
+  { value = "bell", kit = "ALARM_CLOCK_WARNING_3", fallback = 12889, text = "Gentle Bell" },
+  { value = "garrison", kit = "UI_GARRISON_TOAST_MISSION_COMPLETE", fallback = 44294, text = "Garrison Chime" },
+  { value = "page", kit = "UI_QUEST_ROLLING_FORWARD_01", fallback = 43937, text = "Page Turn Chime" },
+  { value = "shimmer", kit = "UI_EPICLOOT_TOAST", fallback = 31578, text = "Shimmer Chime" },
+}
+
+local SOUND_BY_KEY = {}
+for _, s in ipairs(NS.SOUND_LIST) do
+  SOUND_BY_KEY[s.value] = s
+end
+
+function NS.GetSoundChoices()
+  local list = {}
+  for _, s in ipairs(NS.SOUND_LIST) do
+    list[#list + 1] = { text = s.text, value = s.value }
+  end
+  if LSM and LSM.List then
+    local ok, shared = pcall(LSM.List, LSM, "sound")
+    if ok and type(shared) == "table" then
+      for _, name in ipairs(shared) do
+        if type(name) == "string" and name ~= "" and name ~= "None" then
+          list[#list + 1] = { text = "LSM: " .. name, value = "lsm:" .. name }
+        end
+      end
+    end
+  end
+  return list
+end
+
+function NS.PlayNotificationSound(overrideKey)
+  local key = overrideKey or (NS.db and NS.db.soundId) or "tell"
+  if type(key) == "string" and key:sub(1, 4) == "lsm:" then
+    if LSM and LSM.Fetch and _G.PlaySoundFile then
+      local ok, path = pcall(LSM.Fetch, LSM, "sound", key:sub(5), true)
+      if ok and (type(path) == "string" or type(path) == "number") then
+        pcall(_G.PlaySoundFile, path, "Master")
+        return
+      end
+    end
+  end
+  local entry = SOUND_BY_KEY[key] or SOUND_BY_KEY["tell"]
+  local kit = entry and ((_G.SOUNDKIT and _G.SOUNDKIT[entry.kit]) or entry.fallback)
+  if kit and _G.PlaySound then
+    pcall(_G.PlaySound, kit, "Master")
+  end
+end
+
 local function markEditModeDirty()
   if LEM and LEM.IsInEditMode and LEM:IsInEditMode()
     and _G.EditModeManagerFrame and _G.EditModeManagerFrame.SetHasActiveChanges then
@@ -801,6 +909,13 @@ SlashCmdList["GAFSTATUS"] = function(msg)
     if NS.SaveSettingsSnapshot then NS.SaveSettingsSnapshot() end
   elseif cmd == "recall" or cmd == "load" then
     if NS.RecallSettingsSnapshot then NS.RecallSettingsSnapshot() end
+  elseif cmd == "demosc" and NS.DEV_DEMO_ENABLED and NS.OpenDemoShowcase then
+    local sub = (msg or ""):lower():match("^%s*%S+%s+(%S*)")
+    if sub == "capture" and NS.StartDemoCapture then
+      NS.StartDemoCapture()
+    else
+      NS.OpenDemoShowcase()
+    end
   elseif cmd == "help" or cmd == "?" then
     print(L.MSG_COMMANDS)
   else
